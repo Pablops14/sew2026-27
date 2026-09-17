@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE etapa SYSTEM "etapa.dtd">
+
+<etapa>
+    <nombre>Andorra la Vella - Andorra la Vella</nombre>
+    <numero>4</numero>
+    <longitud unidad="km">104.8</longitud>
+    <fecha>2026-08-25</fecha>
+    <tiempoGanador>2h 40m 35s</tiempoGanador>
+    <velocidadMedia unidad="km/h">39.2</velocidadMedia>
+    <desnivel unidad="m">3024</desnivel>
+    <lugarSalida>Andorra la Vella (avenida Tarragona)</lugarSalida>
+    <lugarLlegada>Andorra la Vella (avenida Tarragona)</lugarLlegada>
+    <tipo valor="montaña"></tipo>
+
+    <referencias>
+        <referencia url="https://www.lavuelta.es/es/etapa-4">La Vuelta - Etapa 4</referencia>
+        <referencia url="https://www.esciclismo.com/actualidad/carretera/92679.html">EsCiclismo - Previa etapa 4</referencia>
+        <referencia url="https://es.wikipedia.org/wiki/4.%C2%AA_etapa_de_la_Vuelta_a_Espa%C3%B1a_2026">Wikipedia - Etapa 4</referencia>
+    </referencias>
+
+    <galeriaFotos>
+        <foto archivo="salida_andorra.jpg"/>
+        <foto archivo="envalira.jpg"/>
+        <foto archivo="meta_andorra.jpg"/>
+    </galeriaFotos>
+
+    <galeriaVideos>
+        <video archivo="resumen_etapa4.mp4"/>
+    </galeriaVideos>
+
+    <galeriaSonidos>
+        <podcast archivo="podcast_andorra.mp3"/>
+    </galeriaSonidos>
+
+    <coordenadasSalida>
+        <longitudGeo unidad="grados_decimales">1.5218</longitudGeo>
+        <latitudGeo unidad="grados_decimales">42.5063</latitudGeo>
+        <altitud unidad="m">1023</altitud>
+    </coordenadasSalida>
+
+    <coordenadasLlegada>
+        <longitudGeo unidad="grados_decimales">1.5218</longitudGeo>
+        <latitudGeo unidad="grados_decimales">42.5063</latitudGeo>
+        <altitud unidad="m">1023</altitud>
+    </coordenadasLlegada>
+
+    <hitos>
+        <puertoMontana categoria="primera">
+            <longitudGeo unidad="grados_decimales">1.7317</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.4667</latitudGeo>
+            <altitud unidad="m">2408</altitud>
+            <distancia unidad="km">25.1</distancia>
+        </puertoMontana>
+        <puertoMontana categoria="primera">
+            <longitudGeo unidad="grados_decimales">1.5601</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.5661</latitudGeo>
+            <altitud unidad="m">1970</altitud>
+            <distancia unidad="km">59.3</distancia>
+        </puertoMontana>
+        <puertoMontana categoria="primera">
+            <longitudGeo unidad="grados_decimales">1.5333</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.5794</latitudGeo>
+            <altitud unidad="m">1980</altitud>
+            <distancia unidad="km">78.7</distancia>
+        </puertoMontana>
+        <puertoMontana categoria="tercera">
+            <longitudGeo unidad="grados_decimales">1.5364</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.5017</latitudGeo>
+            <altitud unidad="m">1339</altitud>
+            <distancia unidad="km">100</distancia>
+        </puertoMontana>
+        <sprint tipo="intermedio">
+            <longitudGeo unidad="grados_decimales">1.5333</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.5561</latitudGeo>
+            <altitud unidad="m">1298</altitud>
+            <distancia unidad="km">69.5</distancia>
+        </sprint>
+    </hitos>
+
+    <puntosAnonimos>
+        <punto nombre="Encamp">
+            <longitudGeo unidad="grados_decimales">1.5825</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.5347</latitudGeo>
+            <altitud unidad="m">1257</altitud>
+            <distancia unidad="km">10.5</distancia>
+        </punto>
+        <punto nombre="Pas de la Casa">
+            <longitudGeo unidad="grados_decimales">1.7333</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.5431</latitudGeo>
+            <altitud unidad="m">2050</altitud>
+            <distancia unidad="km">33</distancia>
+        </punto>
+    </puntosAnonimos>
+
+    <clasificacionEtapa>
+        <corredor>
+            <nombreCorredor>Tadej Pogačar</nombreCorredor>
+            <equipoCorredor>UAE Team Emirates-XRG</equipoCorredor>
+        </corredor>
+        <corredor>
+            <nombreCorredor>Jarno Widar</nombreCorredor>
+            <equipoCorredor>Lotto-Intermarché</equipoCorredor>
+            <diferencia>00:02:39</diferencia>
+        </corredor>
+        <corredor>
+            <nombreCorredor>Felix Gall</nombreCorredor>
+            <equipoCorredor>Decathlon-CMA CGM</equipoCorredor>
+            <diferencia>00:02:39</diferencia>
+        </corredor>
+    </clasificacionEtapa>
+
+    <clasificacionGeneral>
+        <corredor>
+            <nombreCorredor>Tadej Pogačar</nombreCorredor>
+            <equipoCorredor>UAE Team Emirates-XRG</equipoCorredor>
+        </corredor>
+        <corredor>
+            <nombreCorredor>Primož Roglič</nombreCorredor>
+            <equipoCorredor>Team Visma-Lease a Bike</equipoCorredor>
+            <diferencia>00:03:21</diferencia>
+        </corredor>
+        <corredor>
+            <nombreCorredor>Enric Mas</nombreCorredor>
+            <equipoCorredor>Movistar Team</equipoCorredor>
+            <diferencia>00:03:32</diferencia>
+        </corredor>
+    </clasificacionGeneral>
+
+    <clasificacionEquipos>
+        <equipo>
+            <nombreEquipo>UAE Team Emirates-XRG</nombreEquipo>
+        </equipo>
+        <equipo>
+            <nombreEquipo>Decathlon-CMA CGM</nombreEquipo>
+            <diferencia>00:06:20</diferencia>
+        </equipo>
+        <equipo>
+            <nombreEquipo>Visma-Lease a Bike</nombreEquipo>
+            <diferencia>00:10:26</diferencia>
+        </equipo>
+    </clasificacionEquipos>
+</etapa>
