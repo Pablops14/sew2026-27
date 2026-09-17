@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ELEMENT etapa (nombre, numero, longitud, fecha, tiempoGanador, velocidadMedia, desnivel,
+                  lugarSalida, lugarLlegada, tipo, referencias, galeriaFotos, galeriaVideos,
+                  galeriaSonidos, coordenadasSalida, coordenadasLlegada, hitos,
+                  puntosAnonimos, clasificacionEtapa, clasificacionGeneral, clasificacionEquipos)>
+
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT numero (#PCDATA)>
+
+<!ELEMENT longitud (#PCDATA)>
+<!ATTLIST longitud unidad CDATA #FIXED "km">
+
+<!ELEMENT fecha (#PCDATA)>
+<!ELEMENT tiempoGanador (#PCDATA)>
+
+<!ELEMENT velocidadMedia (#PCDATA)>
+<!ATTLIST velocidadMedia unidad CDATA #FIXED "km/h">
+
+<!ELEMENT desnivel (#PCDATA)>
+<!ATTLIST desnivel unidad CDATA #FIXED "m">
+
+<!ELEMENT lugarSalida (#PCDATA)>
+<!ELEMENT lugarLlegada (#PCDATA)>
+
+<!ELEMENT tipo (#PCDATA)>
+<!ATTLIST tipo valor (llana | montaña | crono_individual | crono_equipos | media_montaña) #REQUIRED>
+
+<!-- Referencias: mínimo 3 -->
+<!ELEMENT referencias (referencia, referencia, referencia+)>
+<!ELEMENT referencia (#PCDATA)>
+<!ATTLIST referencia url CDATA #IMPLIED>
+
+<!-- Fotos: min 1, max 5 -->
+<!ELEMENT galeriaFotos (foto+)>
+<!ELEMENT foto EMPTY>
+<!ATTLIST foto archivo CDATA #REQUIRED>
+
+<!-- Videos: min 1, max 3 -->
+<!ELEMENT galeriaVideos (video+)>
+<!ELEMENT video EMPTY>
+<!ATTLIST video archivo CDATA #REQUIRED>
+
+<!-- Podcasts: min 1, max 3 -->
+<!ELEMENT galeriaSonidos (podcast+)>
+<!ELEMENT podcast EMPTY>
+<!ATTLIST podcast archivo CDATA #REQUIRED>
+
+<!-- Coordenadas de salida y llegada -->
+<!ELEMENT coordenadasSalida (longitudGeo, latitudGeo, altitud)>
+<!ELEMENT coordenadasLlegada (longitudGeo, latitudGeo, altitud)>
+
+<!ELEMENT longitudGeo (#PCDATA)>
+<!ATTLIST longitudGeo unidad CDATA #FIXED "grados_decimales">
+
+<!ELEMENT latitudGeo (#PCDATA)>
+<!ATTLIST latitudGeo unidad CDATA #FIXED "grados_decimales">
+
+<!-- ojo: altitud ya está definido arriba para desnivel; usamos otro nombre para evitar
+     redefinir el elemento (los DTD no permiten reusar el mismo nombre con distinto contenido) -->
+<!ELEMENT altitud (#PCDATA)>
+<!ATTLIST altitud unidad CDATA #FIXED "m">
+
+<!-- Hitos: puertos + sprints -->
+<!ELEMENT hitos (puertoMontana*, sprint*)>
+
+<!ELEMENT puertoMontana (longitudGeo, latitudGeo, altitud, distancia)>
+<!ATTLIST puertoMontana categoria (primera | segunda | tercera | especial | bonificado) #REQUIRED>
+
+<!ELEMENT sprint (longitudGeo, latitudGeo, altitud, distancia)>
+<!ATTLIST sprint tipo (intermedio | bonificado) #REQUIRED>
+
+<!ELEMENT distancia (#PCDATA)>
+<!ATTLIST distancia unidad CDATA #FIXED "km">
+
+<!-- Puntos anónimos: número variable -->
+<!ELEMENT puntosAnonimos (punto*)>
+<!ELEMENT punto (longitudGeo, latitudGeo, altitud, distancia)>
+<!ATTLIST punto nombre CDATA #IMPLIED>
+
+<!-- Clasificaciones -->
+<!ELEMENT clasificacionEtapa (corredor, corredor, corredor)>
+<!ELEMENT clasificacionGeneral (corredor, corredor, corredor)>
+<!ELEMENT clasificacionEquipos (equipo, equipo, equipo)>
+
+<!ELEMENT corredor (nombreCorredor, equipoCorredor, diferencia?)>
+<!ELEMENT nombreCorredor (#PCDATA)>
+<!ELEMENT equipoCorredor (#PCDATA)>
+
+<!ELEMENT equipo (nombreEquipo, diferencia?)>
+<!ELEMENT nombreEquipo (#PCDATA)>
+
+<!ELEMENT diferencia (#PCDATA)>
