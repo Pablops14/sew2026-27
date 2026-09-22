@@ -24,7 +24,6 @@
 <!ELEMENT lugarLlegada (#PCDATA)>
 
 <!ELEMENT tipo (#PCDATA)>
-<!ATTLIST tipo valor (llana | montaña | crono_individual | crono_equipos | media_montaña) #REQUIRED>
 
 <!-- Referencias: mínimo 3 -->
 <!ELEMENT referencias (referencia, referencia, referencia+)>
@@ -83,9 +82,8 @@
 <!ELEMENT clasificacionGeneral (corredor, corredor, corredor)>
 <!ELEMENT clasificacionEquipos (equipo, equipo, equipo)>
 
-<!ELEMENT corredor (nombreCorredor, equipoCorredor, diferencia?)>
+<!ELEMENT corredor (nombreCorredor, diferencia?)>
 <!ELEMENT nombreCorredor (#PCDATA)>
-<!ELEMENT equipoCorredor (#PCDATA)>
 
 <!ELEMENT equipo (nombreEquipo, diferencia?)>
 <!ELEMENT nombreEquipo (#PCDATA)>
