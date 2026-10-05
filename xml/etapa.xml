@@ -90,17 +90,113 @@
     </hitos>
 
     <puntosAnonimos>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.558206</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.52086</latitudGeo>
+            <altitud unidad="m">1179</altitud>
+            <distancia unidad="km">5.2</distancia>
+        </punto>
         <punto nombre="Encamp">
             <longitudGeo unidad="grados_decimales">1.5825</longitudGeo>
             <latitudGeo unidad="grados_decimales">42.5347</latitudGeo>
             <altitud unidad="m">1257</altitud>
             <distancia unidad="km">10.5</distancia>
         </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.600432</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.566874</latitudGeo>
+            <altitud unidad="m">1569</altitud>
+            <distancia unidad="km">15.7</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.643992</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.579597</latitudGeo>
+            <altitud unidad="m">1692</altitud>
+            <distancia unidad="km">20.8</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.708949</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.544349</latitudGeo>
+            <altitud unidad="m">2305</altitud>
+            <distancia unidad="km">31.3</distancia>
+        </punto>
         <punto nombre="Pas de la Casa">
             <longitudGeo unidad="grados_decimales">1.7333</longitudGeo>
             <latitudGeo unidad="grados_decimales">42.5431</latitudGeo>
             <altitud unidad="m">2050</altitud>
             <distancia unidad="km">33</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.732144</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.544447</latitudGeo>
+            <altitud unidad="m">2096</altitud>
+            <distancia unidad="km">36.6</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.701819</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.545829</latitudGeo>
+            <altitud unidad="m">2081</altitud>
+            <distancia unidad="km">41.8</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.672568</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.574935</latitudGeo>
+            <altitud unidad="m">1830</altitud>
+            <distancia unidad="km">47</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.637561</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.578854</latitudGeo>
+            <altitud unidad="m">1674</altitud>
+            <distancia unidad="km">52.2</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.593372</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.565505</latitudGeo>
+            <altitud unidad="m">1576</altitud>
+            <distancia unidad="km">57.5</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.584389</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.532727</latitudGeo>
+            <altitud unidad="m">1321</altitud>
+            <distancia unidad="km">62.7</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.544934</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.522238</latitudGeo>
+            <altitud unidad="m">1712</altitud>
+            <distancia unidad="km">67.8</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.525742</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.533782</latitudGeo>
+            <altitud unidad="m">1312</altitud>
+            <distancia unidad="km">73.2</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.52967</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.554925</latitudGeo>
+            <altitud unidad="m">1274</altitud>
+            <distancia unidad="km">83.6</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.519813</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.530633</latitudGeo>
+            <altitud unidad="m">1192</altitud>
+            <distancia unidad="km">88.8</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.521972</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.504722</latitudGeo>
+            <altitud unidad="m">1007</altitud>
+            <distancia unidad="km">94.1</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.516829</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.493449</latitudGeo>
+            <altitud unidad="m">1408</altitud>
+            <distancia unidad="km">99.3</distancia>
         </punto>
     </puntosAnonimos>
 

@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<etapa xmlns="http://www.uniovi.es"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.uniovi.es etapa.xsd">
+    <nombre>Andorra la Vella - Andorra la Vella</nombre>
+    <numero>4</numero>
+    <longitud unidad="km">104.8</longitud>
+    <fecha>2026-08-25</fecha>
+    <tiempoGanador>2h 40m 35s</tiempoGanador>
+    <velocidadMedia unidad="km/h">39.2</velocidadMedia>
+    <desnivel unidad="m">2890 </desnivel>
+    <lugarSalida>Andorra la Vella</lugarSalida> 
+    <lugarLlegada>Andorra la Vella</lugarLlegada>
+    <tipo>montaña</tipo>
+
+    <referencias>
+        <referencia url="https://www.lavuelta.es/es/etapa-4">La Vuelta - Etapa 4</referencia>
+        <referencia url="https://www.esciclismo.com/actualidad/carretera/92679.html">EsCiclismo - Previa etapa 4</referencia>
+        <referencia url="https://es.wikipedia.org/wiki/4.%C2%AA_etapa_de_la_Vuelta_a_Espa%C3%B1a_2026">Wikipedia - Etapa 4</referencia>
+    </referencias>
+
+    <galeriaFotos>
+        <foto>salida_andorra.jpeg</foto>
+        <foto>salida_andorra2.jpeg</foto>
+        <foto>salida_andorra3.jpeg</foto>
+    </galeriaFotos>
+
+    <galeriaVideos>
+        <video>resumen_etapa4-1.mp4</video>
+        <video>resumen_etapa4-2.mp4</video>
+        <video>resumen_etapa4-3.mp4</video>
+    </galeriaVideos>
+
+    <galeriaSonidos>
+        <podcast>podcast_andorra.mp3</podcast>
+        <podcast>podcast_andorra2.mp3</podcast>
+        <podcast>podcast_andorra3.mp3</podcast>
+    </galeriaSonidos>
+
+    <coordenadasSalida>
+        <longitudGeo unidad="grados_decimales">1.552917 </longitudGeo>
+        <latitudGeo unidad="grados_decimales">42.513714</latitudGeo>
+        <altitud unidad="m">1135</altitud>
+    </coordenadasSalida>
+
+    <coordenadasLlegada>
+        <longitudGeo unidad="grados_decimales">1.552917 </longitudGeo>
+        <latitudGeo unidad="grados_decimales">42.513714</latitudGeo>
+        <altitud unidad="m">1135</altitud>
+    </coordenadasLlegada>
+
+    <hitos>
+        <puertoMontana categoria="primera">
+            <longitudGeo unidad="grados_decimales">1.718942</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.540250</latitudGeo>
+            <altitud unidad="m">2406</altitud>
+            <distancia unidad="km">26</distancia>
+        </puertoMontana>
+        <puertoMontana categoria="primera">
+            <longitudGeo unidad="grados_decimales">1.550092</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.533347</latitudGeo>
+            <altitud unidad="m">1878</altitud>
+            <distancia unidad="km">60.5</distancia>
+        </puertoMontana>
+        <puertoMontana categoria="primera">
+            <longitudGeo unidad="grados_decimales">1.563497</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.554419</latitudGeo>
+            <altitud unidad="m">1865</altitud>
+            <distancia unidad="km">79.5</distancia>
+        </puertoMontana>
+        <puertoMontana categoria="tercera">
+            <longitudGeo unidad="grados_decimales">1.528986</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.501131</latitudGeo>
+            <altitud unidad="m">1280</altitud>
+            <distancia unidad="km">101</distancia>
+        </puertoMontana>
+
+        <sprint tipo="intermedio">
+            <longitudGeo unidad="grados_decimales">1.552800</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.556400</latitudGeo>
+            <altitud unidad="m">1298</altitud>
+            <distancia unidad="km">69.5</distancia>
+        </sprint>
+        <sprint tipo="bonificado">
+            <longitudGeo unidad="grados_decimales">1.528986</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.501131</latitudGeo>
+            <altitud unidad="m">1280</altitud>
+            <distancia unidad="km">101</distancia>
+        </sprint>
+    </hitos>
+
+    <puntosAnonimos>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.558206</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.52086</latitudGeo>
+            <altitud unidad="m">1179</altitud>
+            <distancia unidad="km">5.2</distancia>
+        </punto>
+        <punto nombre="Encamp">
+            <longitudGeo unidad="grados_decimales">1.5825</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.5347</latitudGeo>
+            <altitud unidad="m">1257</altitud>
+            <distancia unidad="km">10.5</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.600432</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.566874</latitudGeo>
+            <altitud unidad="m">1569</altitud>
+            <distancia unidad="km">15.7</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.643992</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.579597</latitudGeo>
+            <altitud unidad="m">1692</altitud>
+            <distancia unidad="km">20.8</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.708949</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.544349</latitudGeo>
+            <altitud unidad="m">2305</altitud>
+            <distancia unidad="km">31.3</distancia>
+        </punto>
+        <punto nombre="Pas de la Casa">
+            <longitudGeo unidad="grados_decimales">1.7333</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.5431</latitudGeo>
+            <altitud unidad="m">2050</altitud>
+            <distancia unidad="km">33</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.732144</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.544447</latitudGeo>
+            <altitud unidad="m">2096</altitud>
+            <distancia unidad="km">36.6</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.701819</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.545829</latitudGeo>
+            <altitud unidad="m">2081</altitud>
+            <distancia unidad="km">41.8</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.672568</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.574935</latitudGeo>
+            <altitud unidad="m">1830</altitud>
+            <distancia unidad="km">47</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.637561</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.578854</latitudGeo>
+            <altitud unidad="m">1674</altitud>
+            <distancia unidad="km">52.2</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.593372</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.565505</latitudGeo>
+            <altitud unidad="m">1576</altitud>
+            <distancia unidad="km">57.5</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.584389</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.532727</latitudGeo>
+            <altitud unidad="m">1321</altitud>
+            <distancia unidad="km">62.7</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.544934</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.522238</latitudGeo>
+            <altitud unidad="m">1712</altitud>
+            <distancia unidad="km">67.8</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.525742</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.533782</latitudGeo>
+            <altitud unidad="m">1312</altitud>
+            <distancia unidad="km">73.2</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.52967</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.554925</latitudGeo>
+            <altitud unidad="m">1274</altitud>
+            <distancia unidad="km">83.6</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.519813</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.530633</latitudGeo>
+            <altitud unidad="m">1192</altitud>
+            <distancia unidad="km">88.8</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.521972</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.504722</latitudGeo>
+            <altitud unidad="m">1007</altitud>
+            <distancia unidad="km">94.1</distancia>
+        </punto>
+        <punto>
+            <longitudGeo unidad="grados_decimales">1.516829</longitudGeo>
+            <latitudGeo unidad="grados_decimales">42.493449</latitudGeo>
+            <altitud unidad="m">1408</altitud>
+            <distancia unidad="km">99.3</distancia>
+        </punto>
+    </puntosAnonimos>
+
+    <clasificacionEtapa>
+        <corredor>
+            <nombreCorredor>Tadej Pogačar</nombreCorredor>
+        </corredor>
+        <corredor>
+            <nombreCorredor>Jarno Widar</nombreCorredor>
+            <diferencia>00:02:39</diferencia>
+        </corredor>
+        <corredor>
+            <nombreCorredor>Felix Gall</nombreCorredor>
+            <diferencia>00:02:39</diferencia>
+        </corredor>
+    </clasificacionEtapa>
+
+    <clasificacionGeneral>
+        <corredor>
+            <nombreCorredor>Tadej Pogačar</nombreCorredor>
+            
+        </corredor>
+        <corredor>
+            <nombreCorredor>Primož Roglič</nombreCorredor>
+            <diferencia>00:03:21</diferencia>
+        </corredor>
+        <corredor>
+            <nombreCorredor>Enric Mas</nombreCorredor>
+            <diferencia>00:03:32</diferencia>
+        </corredor>
+    </clasificacionGeneral>
+
+    <clasificacionEquipos>
+        <equipo>
+            <nombreEquipo>UAE Team Emirates XRG</nombreEquipo>
+        </equipo>
+        <equipo>
+            <nombreEquipo>Red Bull - Bora - hansgrohe</nombreEquipo>
+            <diferencia>00:03:21</diferencia>
+        </equipo>
+        <equipo>
+            <nombreEquipo>Movistar Team</nombreEquipo>
+            <diferencia>00:03:32</diferencia>
+        </equipo>
+    </clasificacionEquipos>
+</etapa>

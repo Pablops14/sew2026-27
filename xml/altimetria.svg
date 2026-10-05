@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <defs>
+    <linearGradient id="degradadoPerfil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b30000" />
+      <stop offset="100%" stop-color="#ff8c1a" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1100" height="560" fill="#ffffff" />
+  <text x="550.0" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#333333">Perfil altimétrico — Andorra la Vella - Andorra la Vella</text>
+  <line x1="80" y1="490.0" x2="1060" y2="490.0" stroke="#dddddd" stroke-width="1" />
+  <text x="70" y="494.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#333333">0 m</text>
+  <line x1="80" y1="426.0" x2="1060" y2="426.0" stroke="#dddddd" stroke-width="1" />
+  <text x="70" y="430.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#333333">500 m</text>
+  <line x1="80" y1="362.0" x2="1060" y2="362.0" stroke="#dddddd" stroke-width="1" />
+  <text x="70" y="366.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#333333">1000 m</text>
+  <line x1="80" y1="298.0" x2="1060" y2="298.0" stroke="#dddddd" stroke-width="1" />
+  <text x="70" y="302.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#333333">1500 m</text>
+  <line x1="80" y1="234.0" x2="1060" y2="234.0" stroke="#dddddd" stroke-width="1" />
+  <text x="70" y="238.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#333333">2000 m</text>
+  <line x1="80" y1="170.0" x2="1060" y2="170.0" stroke="#dddddd" stroke-width="1" />
+  <text x="70" y="174.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#333333">2500 m</text>
+  <polygon points="80.0,490.0 80.0,344.72 128.6259541984733,339.08799999999997 178.18702290076334,329.104 226.81297709923663,289.168 274.5038167938932,273.424 323.1297709923664,182.03199999999998 372.6908396946565,194.95999999999998 388.587786259542,227.60000000000002 422.2519083969466,221.712 470.8778625954198,223.632 519.5038167938931,255.76 568.1297709923665,275.728 617.6908396946565,288.27200000000005 645.7442748091604,249.616 666.3167938931298,320.91200000000003 714.0076335877862,270.86400000000003 729.9045801526718,323.856 764.5038167938932,322.06399999999996 823.4160305343512,251.28 861.7557251908396,326.928 910.3816793893129,337.424 959.942748091603,361.10400000000004 1008.5687022900763,309.77599999999995 1024.4656488549617,326.15999999999997 1024.4656488549617,326.15999999999997 1060.0,344.72 1060.0,490.0" fill="url(#degradadoPerfil)" stroke="#7a1300" stroke-width="2" stroke-linejoin="round" />
+  <line x1="323.1297709923664" y1="182.03199999999998" x2="323.1297709923664" y2="162" stroke="#555555" stroke-width="1" stroke-dasharray="4,3" />
+  <circle cx="323.1297709923664" cy="182.03199999999998" r="4" fill="#222222" />
+  <text x="327.1297709923664" y="162" text-anchor="start" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222" transform="rotate(-90 327.1297709923664 162)">1ª cat. · 2406 m</text>
+  <line x1="645.7442748091604" y1="249.616" x2="645.7442748091604" y2="162" stroke="#555555" stroke-width="1" stroke-dasharray="4,3" />
+  <circle cx="645.7442748091604" cy="249.616" r="4" fill="#222222" />
+  <text x="649.7442748091604" y="162" text-anchor="start" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222" transform="rotate(-90 649.7442748091604 162)">1ª cat. · 1878 m</text>
+  <line x1="729.9045801526718" y1="323.856" x2="729.9045801526718" y2="162" stroke="#555555" stroke-width="1" stroke-dasharray="4,3" />
+  <circle cx="729.9045801526718" cy="323.856" r="4" fill="#222222" />
+  <text x="733.9045801526718" y="162" text-anchor="start" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222" transform="rotate(-90 733.9045801526718 162)">Sprint int. · 1298 m</text>
+  <line x1="823.4160305343512" y1="251.28" x2="823.4160305343512" y2="162" stroke="#555555" stroke-width="1" stroke-dasharray="4,3" />
+  <circle cx="823.4160305343512" cy="251.28" r="4" fill="#222222" />
+  <text x="827.4160305343512" y="162" text-anchor="start" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222" transform="rotate(-90 827.4160305343512 162)">1ª cat. · 1865 m</text>
+  <line x1="1024.4656488549617" y1="326.15999999999997" x2="1024.4656488549617" y2="162" stroke="#555555" stroke-width="1" stroke-dasharray="4,3" />
+  <circle cx="1024.4656488549617" cy="326.15999999999997" r="4" fill="#222222" />
+  <text x="1028.4656488549617" y="162" text-anchor="start" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222" transform="rotate(-90 1028.4656488549617 162)">3ª cat. · 1280 m</text>
+  <line x1="1024.4656488549617" y1="326.15999999999997" x2="1040.4656488549617" y2="162" stroke="#555555" stroke-width="1" stroke-dasharray="4,3" />
+  <circle cx="1024.4656488549617" cy="326.15999999999997" r="4" fill="#222222" />
+  <text x="1044.4656488549617" y="162" text-anchor="start" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222" transform="rotate(-90 1044.4656488549617 162)">Sprint bon. · 1280 m</text>
+  <line x1="80" y1="490.0" x2="1060" y2="490.0" stroke="#333333" stroke-width="1.5" />
+  <line x1="80.0" y1="490.0" x2="80.0" y2="496.0" stroke="#333333" stroke-width="1.5" />
+  <text x="80.0" y="512.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#333333">0 km</text>
+  <line x1="267.0229007633588" y1="490.0" x2="267.0229007633588" y2="496.0" stroke="#333333" stroke-width="1.5" />
+  <text x="267.0229007633588" y="512.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#333333">20 km</text>
+  <line x1="454.0458015267176" y1="490.0" x2="454.0458015267176" y2="496.0" stroke="#333333" stroke-width="1.5" />
+  <text x="454.0458015267176" y="512.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#333333">40 km</text>
+  <line x1="641.0687022900764" y1="490.0" x2="641.0687022900764" y2="496.0" stroke="#333333" stroke-width="1.5" />
+  <text x="641.0687022900764" y="512.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#333333">60 km</text>
+  <line x1="828.0916030534352" y1="490.0" x2="828.0916030534352" y2="496.0" stroke="#333333" stroke-width="1.5" />
+  <text x="828.0916030534352" y="512.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#333333">80 km</text>
+  <line x1="1015.1145038167939" y1="490.0" x2="1015.1145038167939" y2="496.0" stroke="#333333" stroke-width="1.5" />
+  <text x="1015.1145038167939" y="512.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#333333">100 km</text>
+  <line x1="1060.0" y1="490.0" x2="1060.0" y2="496.0" stroke="#333333" stroke-width="1.5" />
+  <text x="1060.0" y="512.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#333333">104.8 km</text>
+</svg>

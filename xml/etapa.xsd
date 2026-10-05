@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://www.uniovi.es"
+           targetNamespace="http://www.uniovi.es"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+    <!-- ============================================================
+         TIPOS SIMPLES: enumeraciones y rangos numéricos
+         (el DTD solo podía expresar listas de valores en atributos
+         con la notación (a|b|c) y cardinalidades con ? + *)
+         ============================================================ -->
+
+    <xs:simpleType name="numeroEtapaType">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="25"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="longitudValueType">
+        <xs:restriction base="xs:decimal">
+            <xs:minExclusive value="0"/>
+            <xs:maxInclusive value="500"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="velocidadMediaValueType">
+        <xs:restriction base="xs:decimal">
+            <xs:minExclusive value="0"/>
+            <xs:maxInclusive value="80"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="desnivelValueType">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="9000"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="altitudValueType">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="9000"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="distanciaValueType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="500"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="longitudGeoValueType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="-180"/>
+            <xs:maxInclusive value="180"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="latitudGeoValueType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="-90"/>
+            <xs:maxInclusive value="90"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tiempoGanadorType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{1,2}h \d{1,2}m \d{1,2}s"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="diferenciaType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{2}:\d{2}:\d{2}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoEtapaType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="llana"/>
+            <xs:enumeration value="montaña"/>
+            <xs:enumeration value="contrarreloj_individual"/>
+            <xs:enumeration value="contrarreloj_equipos"/>
+            <xs:enumeration value="media_montaña"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="categoriaPuertoType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="primera"/>
+            <xs:enumeration value="segunda"/>
+            <xs:enumeration value="tercera"/>
+            <xs:enumeration value="especial"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoSprintType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="intermedio"/>
+            <xs:enumeration value="bonificado"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="siNoType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="si"/>
+            <xs:enumeration value="no"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ============================================================
+         TIPOS COMPLEJOS CON CONTENIDO SIMPLE
+         (valor numérico/fecha + atributo "unidad" fijo, igual que
+         los #FIXED del DTD pero con el valor ya tipado)
+         ============================================================ -->
+
+    <xs:complexType name="longitudType">
+        <xs:simpleContent>
+            <xs:extension base="tns:longitudValueType">
+                <xs:attribute name="unidad" type="xs:string" fixed="km"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="velocidadMediaType">
+        <xs:simpleContent>
+            <xs:extension base="tns:velocidadMediaValueType">
+                <xs:attribute name="unidad" type="xs:string" fixed="km/h"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="desnivelType">
+        <xs:simpleContent>
+            <xs:extension base="tns:desnivelValueType">
+                <xs:attribute name="unidad" type="xs:string" fixed="m"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="altitudType">
+        <xs:simpleContent>
+            <xs:extension base="tns:altitudValueType">
+                <xs:attribute name="unidad" type="xs:string" fixed="m"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="distanciaType">
+        <xs:simpleContent>
+            <xs:extension base="tns:distanciaValueType">
+                <xs:attribute name="unidad" type="xs:string" fixed="km"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="longitudGeoType">
+        <xs:simpleContent>
+            <xs:extension base="tns:longitudGeoValueType">
+                <xs:attribute name="unidad" type="xs:string" fixed="grados_decimales"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="latitudGeoType">
+        <xs:simpleContent>
+            <xs:extension base="tns:latitudGeoValueType">
+                <xs:attribute name="unidad" type="xs:string" fixed="grados_decimales"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="referenciaType">
+        <xs:simpleContent>
+            <xs:extension base="xs:string">
+                <xs:attribute name="url" type="xs:anyURI" use="optional"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <!-- ============================================================
+         ELEMENTOS GLOBALES REUTILIZABLES
+         (igual que en el DTD, cada <!ELEMENT> se declara una sola
+         vez y se referencia desde varios modelos de contenido)
+         ============================================================ -->
+
+    <xs:element name="longitudGeo" type="tns:longitudGeoType"/>
+    <xs:element name="latitudGeo" type="tns:latitudGeoType"/>
+    <xs:element name="altitud" type="tns:altitudType"/>
+    <xs:element name="distancia" type="tns:distanciaType"/>
+    <xs:element name="referencia" type="tns:referenciaType"/>
+
+    <!-- ============================================================
+         TIPOS COMPLEJOS CON CONTENIDO DE ELEMENTOS
+         ============================================================ -->
+
+    <!-- coordenadasSalida / coordenadasLlegada: (longitudGeo, latitudGeo, altitud) -->
+    <xs:complexType name="coordenadasType">
+        <xs:sequence>
+            <xs:element ref="tns:longitudGeo"/>
+            <xs:element ref="tns:latitudGeo"/>
+            <xs:element ref="tns:altitud"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- puertoMontana / sprint / punto: (longitudGeo, latitudGeo, altitud, distancia) -->
+    <xs:complexType name="puertoMontanaType">
+        <xs:sequence>
+            <xs:element ref="tns:longitudGeo"/>
+            <xs:element ref="tns:latitudGeo"/>
+            <xs:element ref="tns:altitud"/>
+            <xs:element ref="tns:distancia"/>
+        </xs:sequence>
+        <xs:attribute name="categoria" type="tns:categoriaPuertoType" use="required"/>
+        <xs:attribute name="bonificado" type="tns:siNoType" use="optional" default="no"/>
+    </xs:complexType>
+
+    <xs:complexType name="sprintType">
+        <xs:sequence>
+            <xs:element ref="tns:longitudGeo"/>
+            <xs:element ref="tns:latitudGeo"/>
+            <xs:element ref="tns:altitud"/>
+            <xs:element ref="tns:distancia"/>
+        </xs:sequence>
+        <xs:attribute name="tipo" type="tns:tipoSprintType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="puntoType">
+        <xs:sequence>
+            <xs:element ref="tns:longitudGeo"/>
+            <xs:element ref="tns:latitudGeo"/>
+            <xs:element ref="tns:altitud"/>
+            <xs:element ref="tns:distancia"/>
+        </xs:sequence>
+        <xs:attribute name="nombre" type="xs:string" use="optional"/>
+    </xs:complexType>
+
+    <xs:complexType name="corredorType">
+        <xs:sequence>
+            <xs:element name="nombreCorredor" type="xs:string"/>
+            <xs:element name="diferencia" type="tns:diferenciaType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="equipoType">
+        <xs:sequence>
+            <xs:element name="nombreEquipo" type="xs:string"/>
+            <xs:element name="diferencia" type="tns:diferenciaType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="coordenadasSalida" type="tns:coordenadasType"/>
+    <xs:element name="coordenadasLlegada" type="tns:coordenadasType"/>
+    <xs:element name="puertoMontana" type="tns:puertoMontanaType"/>
+    <xs:element name="sprint" type="tns:sprintType"/>
+    <xs:element name="punto" type="tns:puntoType"/>
+    <xs:element name="corredor" type="tns:corredorType"/>
+    <xs:element name="equipo" type="tns:equipoType"/>
+
+    <!-- ============================================================
+         CONTENEDORES (listas con cardinalidad)
+         ============================================================ -->
+
+    <!-- Referencias: mínimo 3 (el DTD lo simulaba con "referencia, referencia, referencia+") -->
+    <xs:element name="referencias">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="tns:referencia" minOccurs="3" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Fotos: min 1, max 5 -->
+    <xs:element name="galeriaFotos">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="foto" type="xs:string" minOccurs="1" maxOccurs="5"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Videos: min 1, max 3 -->
+    <xs:element name="galeriaVideos">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="video" type="xs:string" minOccurs="1" maxOccurs="3"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Podcasts: min 1, max 3 -->
+    <xs:element name="galeriaSonidos">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="podcast" type="xs:string" minOccurs="1" maxOccurs="3"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Hitos: puertos + sprints, en cualquier número -->
+    <xs:element name="hitos">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="tns:puertoMontana" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element ref="tns:sprint" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Puntos anónimos: número variable -->
+    <xs:element name="puntosAnonimos">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="tns:punto" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Clasificaciones: exactamente 3 corredores / equipos -->
+    <xs:element name="clasificacionEtapa">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="tns:corredor" minOccurs="3" maxOccurs="3"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="clasificacionGeneral">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="tns:corredor" minOccurs="3" maxOccurs="3"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="clasificacionEquipos">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="tns:equipo" minOccurs="3" maxOccurs="3"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ============================================================
+         ELEMENTO RAÍZ
+         ============================================================ -->
+
+    <xs:element name="etapa">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="nombre" type="xs:string"/>
+                <xs:element name="numero" type="tns:numeroEtapaType"/>
+                <xs:element name="longitud" type="tns:longitudType"/>
+                <xs:element name="fecha" type="xs:date"/>
+                <xs:element name="tiempoGanador" type="tns:tiempoGanadorType"/>
+                <xs:element name="velocidadMedia" type="tns:velocidadMediaType"/>
+                <xs:element name="desnivel" type="tns:desnivelType"/>
+                <xs:element name="lugarSalida" type="xs:string"/>
+                <xs:element name="lugarLlegada" type="xs:string"/>
+                <xs:element name="tipo" type="tns:tipoEtapaType"/>
+                <xs:element ref="tns:referencias"/>
+                <xs:element ref="tns:galeriaFotos"/>
+                <xs:element ref="tns:galeriaVideos"/>
+                <xs:element ref="tns:galeriaSonidos"/>
+                <xs:element ref="tns:coordenadasSalida"/>
+                <xs:element ref="tns:coordenadasLlegada"/>
+                <xs:element ref="tns:hitos"/>
+                <xs:element ref="tns:puntosAnonimos"/>
+                <xs:element ref="tns:clasificacionEtapa"/>
+                <xs:element ref="tns:clasificacionGeneral"/>
+                <xs:element ref="tns:clasificacionEquipos"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

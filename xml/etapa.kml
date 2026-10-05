@@ -1,0 +1,288 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Andorra la Vella - Andorra la Vella - hitos y trazado</name>
+    <description>Generado automáticamente por xml2kml.py a partir de etapaEsquema.xml</description>
+    <Style id="estiloRojo">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/red-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="estiloVerde">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="estiloAzul">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="estiloAmarillo">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/ylw-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="estiloTrazado">
+      <LineStyle>
+        <color>ff0080ff</color>
+        <width>4</width>
+      </LineStyle>
+    </Style>
+    <Placemark>
+      <name>Salida</name>
+      <description>Salida de la etapa</description>
+      <styleUrl>#estiloRojo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.552917,42.513714,1135.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 5.2</name>
+      <description>Punto anónimo a 5.2 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.558206,42.52086,1179.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Encamp</name>
+      <description>Punto anónimo a 10.5 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.5825,42.5347,1257.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 15.7</name>
+      <description>Punto anónimo a 15.7 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.600432,42.566874,1569.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 20.8</name>
+      <description>Punto anónimo a 20.8 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.643992,42.579597,1692.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Puerto de primera categoría</name>
+      <description>Categoría: primera | Bonificado: no | Altitud: 2406 m</description>
+      <styleUrl>#estiloVerde</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.718942,42.54025,2406.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 31.3</name>
+      <description>Punto anónimo a 31.3 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.708949,42.544349,2305.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Pas de la Casa</name>
+      <description>Punto anónimo a 33.0 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.7333,42.5431,2050.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 36.6</name>
+      <description>Punto anónimo a 36.6 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.732144,42.544447,2096.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 41.8</name>
+      <description>Punto anónimo a 41.8 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.701819,42.545829,2081.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 47.0</name>
+      <description>Punto anónimo a 47.0 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.672568,42.574935,1830.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 52.2</name>
+      <description>Punto anónimo a 52.2 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.637561,42.578854,1674.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 57.5</name>
+      <description>Punto anónimo a 57.5 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.593372,42.565505,1576.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Puerto de primera categoría</name>
+      <description>Categoría: primera | Bonificado: no | Altitud: 1878 m</description>
+      <styleUrl>#estiloVerde</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.550092,42.533347,1878.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 62.7</name>
+      <description>Punto anónimo a 62.7 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.584389,42.532727,1321.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 67.8</name>
+      <description>Punto anónimo a 67.8 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.544934,42.522238,1712.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Sprint intermedio</name>
+      <description>Tipo de sprint: intermedio | Altitud: 1298 m</description>
+      <styleUrl>#estiloAzul</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.5528,42.5564,1298.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 73.2</name>
+      <description>Punto anónimo a 73.2 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.525742,42.533782,1312.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Puerto de primera categoría</name>
+      <description>Categoría: primera | Bonificado: no | Altitud: 1865 m</description>
+      <styleUrl>#estiloVerde</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.563497,42.554419,1865.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 83.6</name>
+      <description>Punto anónimo a 83.6 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.52967,42.554925,1274.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 88.8</name>
+      <description>Punto anónimo a 88.8 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.519813,42.530633,1192.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 94.1</name>
+      <description>Punto anónimo a 94.1 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.521972,42.504722,1007.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto km 99.3</name>
+      <description>Punto anónimo a 99.3 km de la salida</description>
+      <styleUrl>#estiloAmarillo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.516829,42.493449,1408.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Puerto de tercera categoría</name>
+      <description>Categoría: tercera | Bonificado: no | Altitud: 1280 m</description>
+      <styleUrl>#estiloVerde</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.528986,42.501131,1280.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Sprint bonificado</name>
+      <description>Tipo de sprint: bonificado | Altitud: 1280 m</description>
+      <styleUrl>#estiloAzul</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.528986,42.501131,1280.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Llegada</name>
+      <description>Llegada de la etapa</description>
+      <styleUrl>#estiloRojo</styleUrl>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.552917,42.513714,1135.0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Trazado aproximado de la etapa</name>
+      <styleUrl>#estiloTrazado</styleUrl>
+      <LineString>
+        <tessellate>1</tessellate>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>1.552917,42.513714,1135.0 1.558206,42.52086,1179.0 1.5825,42.5347,1257.0 1.600432,42.566874,1569.0 1.643992,42.579597,1692.0 1.718942,42.54025,2406.0 1.708949,42.544349,2305.0 1.7333,42.5431,2050.0 1.732144,42.544447,2096.0 1.701819,42.545829,2081.0 1.672568,42.574935,1830.0 1.637561,42.578854,1674.0 1.593372,42.565505,1576.0 1.550092,42.533347,1878.0 1.584389,42.532727,1321.0 1.544934,42.522238,1712.0 1.5528,42.5564,1298.0 1.525742,42.533782,1312.0 1.563497,42.554419,1865.0 1.52967,42.554925,1274.0 1.519813,42.530633,1192.0 1.521972,42.504722,1007.0 1.516829,42.493449,1408.0 1.528986,42.501131,1280.0 1.528986,42.501131,1280.0 1.552917,42.513714,1135.0</coordinates>
+      </LineString>
+    </Placemark>
+  </Document>
+</kml>
