@@ -230,7 +230,9 @@ class EtapaKMLGenerator:
         self._sub(placemark, "description", hito["descripcion"])
         self._sub(placemark, "styleUrl", f"#{hito['estilo']}")
         punto = self._sub(placemark, "Point")
-        self._sub(punto, "altitudeMode", "absolute")
+        # clampToGround: el pin se pega al terreno y no queda enterrado
+        # si la altitud del XML es menor que la del relieve real.
+        self._sub(punto, "altitudeMode", "clampToGround")
         coords = f"{hito['lon']},{hito['lat']},{hito['alt']}"
         self._sub(punto, "coordinates", coords)
 
@@ -240,7 +242,10 @@ class EtapaKMLGenerator:
         self._sub(placemark, "styleUrl", f"#{self.ESTILO_TRAZADO}")
         linea = self._sub(placemark, "LineString")
         self._sub(linea, "tessellate", "1")
-        self._sub(linea, "altitudeMode", "absolute")
+        # clampToGround: la línea se dibuja sobre el terreno y no
+        # desaparece entre las montañas (con absolute se ocultaba donde
+        # la altitud del XML quedaba por debajo del relieve).
+        self._sub(linea, "altitudeMode", "clampToGround")
         coords_texto = " ".join(
             f"{h['lon']},{h['lat']},{h['alt']}" for h in self.hitos
         )
