@@ -11,3 +11,69 @@
 
 
 
+/* Gama cromática
+Color principal rojo carmín oscuro #B20E29
+  o Contraste de 7.03:1 con color blanco
+Color secundario azul marino #1F3A5F
+  o Contraste de 11.48:1 con color blanco
+Color blanco #FFFFFF
+Color negro #000000
+Combinaciones descartadas:
+  o Principal con secundario 1.63:1 (no cumple AAA)
+  o Principal con negro 2.99:1 (no cumple AAA)
+  o Secundario con negro 1.83:1 (no cumple AAA)
+*/
+
+/* Especificidad: 010 */
+:root {
+    --color-principal: #B20E29;
+    --color-secundario: #1F3A5F;
+    --color-negro: #000000;
+    --color-blanco: #FFFFFF;
+}
+
+/* Especificidad: 003 */
+main section article {
+    border: 1px solid var(--color-negro);
+    width: fit-content;
+    text-align: center;
+    padding: 0.5em 1em;
+    margin: 1em 0;
+}
+
+/* Especificidad: 001 */
+body {
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    background-color: var(--color-blanco);
+    color: var(--color-negro);
+}
+
+/* Especificidad: 001 */
+header, footer {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+}
+
+/* Especificidad: 002 */
+header a, footer a {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+}
+
+/* Especificidad: 012 */
+header a:visited, footer a:visited {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+}
+
+/* Especificidad: 001 */
+h1, h2, h3, h4, h5, h6 {
+    background-color: var(--color-blanco);
+    color: var(--color-secundario);
+}
+
+/* Especificidad: 002 */
+header h1 {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+}
