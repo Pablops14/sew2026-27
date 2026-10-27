@@ -20,7 +20,7 @@
 <body>
    <!-- contenido de juegos.html  -->
     <header>
-        <h1>LaVuelta2026</h1>
+        <h1><a href="index.html">LaVuelta2026</a></h1>
         <nav>
             <a href="index.html" title="Página de inicio de LaVuelta2026">Inicio</a>
             <a href="ciclista.html" title="Información sobre los ciclistas de la carrera">Ciclista</a>
@@ -28,10 +28,17 @@
             <a href="etapa.html" title="Información sobre la etapa Andorra la Vella - Andorra la Vella">Etapa</a>
             <a href="meteorologia.html" title="Información meteorológica de la etapa">Meteorología</a>
             <a href="clasificaciones.html" title="Clasificaciones de la carrera">Clasificaciones</a>
-            <a href="juegos.html" title="Juegos relacionados con la carrera">Juegos</a>
+            <a href="juegos.html" aria-current="page" title="Juegos relacionados con la carrera">Juegos</a>
             <a href="ayuda.html" title="Ayuda para usar el sitio web">Ayuda</a>
         </nav>
     </header>
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="index.html">Inicio</a></li>
+            <li>&gt;&gt;</li>
+            <li>Juegos</li>
+        </ol>
+    </nav>
     <main>
         <h2>Juegos</h2>
         <h3>¿Conoces la etapa?</h3>
@@ -39,108 +46,84 @@
         <form>
             <fieldset>
                 <legend>Andorra la Vella - Andorra la Vella</legend>
-                <p>
-                    <label for="fecha-etapa">Fecha de la etapa</label>
-                    <input type="date" id="fecha-etapa" name="fecha-etapa" min="2026-08-22" max="2026-09-13" />
-                </p>
-                <p>
-                    <label for="ciudad-salida">Ciudad de salida</label>
-                    <select id="ciudad-salida" name="ciudad-salida">
-                        <option value="">Seleccione una opción</option>
-                        <option value="monaco-1">Mónaco</option>
-                        <option value="monaco-2">Mónaco</option>
-                        <option value="gruissan">Gruissan</option>
-                        <option value="andorra-la-vella">Andorra la Vella</option>
-                        <option value="falset">Falset</option>
-                        <option value="alcossebre">Alcossebre</option>
-                        <option value="vall-dalba">Vall d'Alba</option>
-                        <option value="pucol">Puçol</option>
-                        <option value="villajoyosa">La Vila Joiosa / Villajoyosa</option>
-                        <option value="alcaraz">Alcaraz</option>
-                        <option value="cartagena">Cartagena</option>
-                        <option value="vera">Vera</option>
-                        <option value="almunecar">Almuñécar</option>
-                        <option value="jaen">Jaén</option>
-                        <option value="palma-del-rio">Palma del Río</option>
-                        <option value="cortegana">Cortegana</option>
-                        <option value="dos-hermanas">Dos Hermanas</option>
-                        <option value="el-puerto-de-santa-maria">El Puerto de Santa María</option>
-                        <option value="velez-malaga">Vélez-Málaga</option>
-                        <option value="la-calahorra">La Calahorra</option>
-                        <option value="granada-salida">Granada</option>
-                    </select>
-                </p>
-                <p>
-                    <label for="ciudad-llegada">Ciudad de llegada</label>
-                    <select id="ciudad-llegada" name="ciudad-llegada">
-                        <option value="">Seleccione una opción</option>
-                        <option value="monaco">Mónaco</option>
-                        <option value="manosque">Manosque</option>
-                        <option value="font-romeu">Font Romeu</option>
-                        <option value="andorra-la-vella">Andorra la Vella</option>
-                        <option value="roquetes">Roquetes</option>
-                        <option value="castello">Castelló</option>
-                        <option value="aramon-valdelinares">Aramón Valdelinares</option>
-                        <option value="xeraco">Xeraco</option>
-                        <option value="alto-de-aitana">Alto de Aitana</option>
-                        <option value="elche-de-la-sierra">Elche de la Sierra</option>
-                        <option value="lorca">Lorca</option>
-                        <option value="calar-alto">Calar Alto</option>
-                        <option value="loja">Loja</option>
-                        <option value="sierra-de-la-pandera">Sierra de La Pandera</option>
-                        <option value="cordoba">Córdoba</option>
-                        <option value="la-rabida">La Rábida (Palos de la Frontera)</option>
-                        <option value="sevilla">Sevilla</option>
-                        <option value="jerez-de-la-frontera">Jerez de la Frontera</option>
-                        <option value="penas-blancas">Peñas Blancas (Estepona)</option>
-                        <option value="collado-del-alguacil">Collado del Alguacil</option>
-                        <option value="granada-llegada">Granada</option>
-                    </select>
-                </p>
-                <p>
-                    <input type="radio" id="tipo-llana" name="tipo-etapa" value="llana" />
-                    <label for="tipo-llana">Llana</label>
-                    <input type="radio" id="tipo-media-montana" name="tipo-etapa" value="media-montana" />
-                    <label for="tipo-media-montana">Media montaña</label>
-                    <input type="radio" id="tipo-montana" name="tipo-etapa" value="montana" />
-                    <label for="tipo-montana">Montaña</label>
-                    <input type="radio" id="tipo-crono-individual" name="tipo-etapa" value="crono-individual" />
-                    <label for="tipo-crono-individual">Contrarreloj individual</label>
-                    <input type="radio" id="tipo-crono-equipos" name="tipo-etapa" value="crono-equipos" />
-                    <label for="tipo-crono-equipos">Contrarreloj por equipos</label>
-                </p>
-                <p>
-                    <input type="checkbox" id="hito-puerto-montana" name="hitos" value="puerto-montana" />
-                    <label for="hito-puerto-montana">Puerto de montaña</label>
-                    <input type="checkbox" id="hito-puerto-especial" name="hitos" value="puerto-especial" />
-                    <label for="hito-puerto-especial">Puerto categoría especial</label>
-                    <input type="checkbox" id="hito-sprint-intermedio" name="hitos" value="sprint-intermedio" />
-                    <label for="hito-sprint-intermedio">Sprint intermedio</label>
-                    <input type="checkbox" id="hito-sprint-bonificado" name="hitos" value="sprint-bonificado" />
-                    <label for="hito-sprint-bonificado">Sprint bonificado</label>
-                    <input type="checkbox" id="hito-sin-hitos" name="hitos" value="sin-hitos" />
-                    <label for="hito-sin-hitos">Sin hitos</label>
-                </p>
-                <p>
-                    <label for="dureza-etapa">Dureza de la etapa</label>
-                    <input type="range" id="dureza-etapa" name="dureza-etapa" min="1" max="10" />
-                </p>
-                <p>
-                    <label for="longitud-etapa">Longitud de la etapa (km)</label>
-                    <input type="number" id="longitud-etapa" name="longitud-etapa" />
-                </p>
-                <p>
-                    <label for="desnivel-etapa">Desnivel acumulado de la etapa (m)</label>
-                    <input type="number" id="desnivel-etapa" name="desnivel-etapa" />
-                </p>
-                <p>
-                    <label for="descripcion-etapa">Describe brevemente la etapa</label>
-                    <textarea id="descripcion-etapa" name="descripcion-etapa"></textarea>
-                </p>
-                <p>
-                    <label for="nombre-participante">Nombre del participante</label>
-                    <input type="text" id="nombre-participante" name="nombre-participante" />
-                </p>
+                <label for="fecha-etapa">Fecha de la etapa</label>
+                <input type="date" id="fecha-etapa" name="fecha-etapa" min="2026-08-22" max="2026-09-13" />
+                <label for="ciudad-salida">Ciudad de salida</label>
+                <select id="ciudad-salida" name="ciudad-salida">
+                    <option value="">Seleccione una opción</option>
+                    <option value="monaco-1">Mónaco</option>
+                    <option value="monaco-2">Mónaco</option>
+                    <option value="gruissan">Gruissan</option>
+                    <option value="andorra-la-vella">Andorra la Vella</option>
+                    <option value="falset">Falset</option>
+                    <option value="alcossebre">Alcossebre</option>
+                    <option value="vall-dalba">Vall d'Alba</option>
+                    <option value="pucol">Puçol</option>
+                    <option value="villajoyosa">La Vila Joiosa / Villajoyosa</option>
+                    <option value="alcaraz">Alcaraz</option>
+                    <option value="cartagena">Cartagena</option>
+                    <option value="vera">Vera</option>
+                    <option value="almunecar">Almuñécar</option>
+                    <option value="jaen">Jaén</option>
+                    <option value="palma-del-rio">Palma del Río</option>
+                    <option value="cortegana">Cortegana</option>
+                    <option value="dos-hermanas">Dos Hermanas</option>
+                    <option value="el-puerto-de-santa-maria">El Puerto de Santa María</option>
+                    <option value="velez-malaga">Vélez-Málaga</option>
+                    <option value="la-calahorra">La Calahorra</option>
+                    <option value="granada-salida">Granada</option>
+                </select>
+                <label for="ciudad-llegada">Ciudad de llegada</label>
+                <select id="ciudad-llegada" name="ciudad-llegada">
+                    <option value="">Seleccione una opción</option>
+                    <option value="monaco">Mónaco</option>
+                    <option value="manosque">Manosque</option>
+                    <option value="font-romeu">Font Romeu</option>
+                    <option value="andorra-la-vella">Andorra la Vella</option>
+                    <option value="roquetes">Roquetes</option>
+                    <option value="castello">Castelló</option>
+                    <option value="aramon-valdelinares">Aramón Valdelinares</option>
+                    <option value="xeraco">Xeraco</option>
+                    <option value="alto-de-aitana">Alto de Aitana</option>
+                    <option value="elche-de-la-sierra">Elche de la Sierra</option>
+                    <option value="lorca">Lorca</option>
+                    <option value="calar-alto">Calar Alto</option>
+                    <option value="loja">Loja</option>
+                    <option value="sierra-de-la-pandera">Sierra de La Pandera</option>
+                    <option value="cordoba">Córdoba</option>
+                    <option value="la-rabida">La Rábida (Palos de la Frontera)</option>
+                    <option value="sevilla">Sevilla</option>
+                    <option value="jerez-de-la-frontera">Jerez de la Frontera</option>
+                    <option value="penas-blancas">Peñas Blancas (Estepona)</option>
+                    <option value="collado-del-alguacil">Collado del Alguacil</option>
+                    <option value="granada-llegada">Granada</option>
+                </select>
+                <fieldset>
+                    <legend>¿Qué tipo de etapa es?</legend>
+                    <label><input type="radio" name="tipo-etapa" value="llana" /> Llana</label>
+                    <label><input type="radio" name="tipo-etapa" value="media-montana" /> Media montaña</label>
+                    <label><input type="radio" name="tipo-etapa" value="montana" /> Montaña</label>
+                    <label><input type="radio" name="tipo-etapa" value="crono-individual" /> Contrarreloj individual</label>
+                    <label><input type="radio" name="tipo-etapa" value="crono-equipos" /> Contrarreloj por equipos</label>
+                </fieldset>
+                <fieldset>
+                    <legend>¿Qué hitos tiene la etapa?</legend>
+                    <label><input type="checkbox" name="hitos" value="puerto-montana" /> Puerto de montaña</label>
+                    <label><input type="checkbox" name="hitos" value="puerto-especial" /> Puerto categoría especial</label>
+                    <label><input type="checkbox" name="hitos" value="sprint-intermedio" /> Sprint intermedio</label>
+                    <label><input type="checkbox" name="hitos" value="sprint-bonificado" /> Sprint bonificado</label>
+                    <label><input type="checkbox" name="hitos" value="sin-hitos" /> Sin hitos</label>
+                </fieldset>
+                <label for="dureza-etapa">Dureza de la etapa</label>
+                <input type="range" id="dureza-etapa" name="dureza-etapa" min="1" max="10" />
+                <label for="longitud-etapa">Longitud de la etapa (km)</label>
+                <input type="number" id="longitud-etapa" name="longitud-etapa" />
+                <label for="desnivel-etapa">Desnivel acumulado de la etapa (m)</label>
+                <input type="number" id="desnivel-etapa" name="desnivel-etapa" />
+                <label for="descripcion-etapa">Describe brevemente la etapa</label>
+                <textarea id="descripcion-etapa" name="descripcion-etapa"></textarea>
+                <label for="nombre-participante">Nombre del participante</label>
+                <input type="text" id="nombre-participante" name="nombre-participante" />
             </fieldset>
             <button type="submit">Enviar</button>
         </form>

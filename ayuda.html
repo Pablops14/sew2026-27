@@ -4,7 +4,7 @@
 <head>
     <!-- Datos que describen el documento -->
     <meta charset="UTF-8" />
-    <title>LaVuelta2026:Ayuda</title>
+    <title>LaVuelta2026: Ayuda</title>
 
     <meta name="author" content="Pablo Perez Saavedra" />
     <meta name="description" content="Documento ayuda del proyecto LaVuelta2026" />
@@ -20,7 +20,7 @@
 <body>
    <!-- contenido de ayuda.html  -->
     <header>
-        <h1>LaVuelta2026</h1>
+        <h1><a href="index.html">LaVuelta2026</a></h1>
         <nav>
             <a href="index.html" title="Página de inicio de LaVuelta2026">Inicio</a>
             <a href="ciclista.html" title="Información sobre los ciclistas de la carrera">Ciclista</a>
@@ -29,22 +29,29 @@
             <a href="meteorologia.html" title="Información meteorológica de la etapa">Meteorología</a>
             <a href="clasificaciones.html" title="Clasificaciones de la carrera">Clasificaciones</a>
             <a href="juegos.html" title="Juegos relacionados con la carrera">Juegos</a>
-            <a href="ayuda.html" title="Ayuda para usar el sitio web">Ayuda</a>
+            <a href="ayuda.html" aria-current="page" title="Ayuda para usar el sitio web">Ayuda</a>
         </nav>
     </header>
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="index.html">Inicio</a></li>
+            <li>&gt;&gt;</li>
+            <li>Ayuda</li>
+        </ol>
+    </nav>
     <main>
         <h2>Ayuda</h2>
         <section>
             <h3>Inicio</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <p>Esta es la página de inicio de LaVuelta2026, a la que puedes volver en cualquier momento pulsando el título de la cabecera o la opción Inicio del menú. En todas las páginas, el título LaVuelta2026 de la cabecera es un enlace que te lleva a la página de inicio, y en el menú de navegación la opción de la página en la que estás aparece en negrita y subrayada. En todas las páginas excepto la de inicio, bajo la cabecera verás las migas de navegación (Inicio >> página actual), que se ocultan en pantallas de tableta y móvil.</p>
         </section>
         <section>
             <h3>Ciclista</h3>
-            <p>En esta página encontrarás la ficha de Alessandro Covi: sus datos personales (nombre completo, fecha de nacimiento, país de nacimiento, equipo y dorsal) junto a su fotografía, que se adapta al tamaño de tu pantalla. En la sección Multimedia puedes ver un vídeo del equipo con sus controles de reproducción y acceder a la página oficial del equipo en La Vuelta. Más abajo aparecen los equipos en los que ha corrido y una tabla con sus resultados de la temporada 2025.</p>
+            <p>En esta página encontrarás la ficha de Alessandro Covi. En la parte superior de sus datos personales, la fotografía aparece a la izquierda, adaptada al tamaño de tu pantalla, y a su derecha la lista con su nombre, fecha de nacimiento, país, equipo y dorsal. En la sección Multimedia, el vídeo del equipo y el enlace a la página oficial del equipo en La Vuelta se muestran en columna, con los controles de reproducción del vídeo. Más abajo aparecen los equipos en los que ha corrido y una tabla accesible con sus resultados de la temporada 2025, organizada en dos columnas (datos y resultados) con una fila de encabezado y un título descriptivo.</p>
         </section>
         <section>
             <h3>Equipo</h3>
-            <p>Esta página presenta el Team Jayco AlUla. En la sección Alineación de corredores se muestra una tarjeta por cada corredor, con su nombre y apellidos, un icono, su dorsal, su fecha de nacimiento y su nacionalidad. Las tarjetas aparecen una debajo de otra, de forma que puedes recorrer toda la alineación desplazándote por la página.</p>
+            <p>Esta página presenta el Team Jayco AlUla. En la sección Alineación de corredores se muestra una tarjeta por cada corredor, con su nombre y apellidos, un icono, su dorsal, su fecha de nacimiento y su nacionalidad. Las tarjetas se organizan en una cuadrícula de cuatro columnas en pantallas grandes, dos columnas en tabletas y una sola columna en móviles.</p>
         </section>
         <section>
             <h3>Etapa</h3>
@@ -60,7 +67,7 @@
         </section>
         <section>
             <h3>Juegos</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <p>En esta página encontrarás el juego ¿Conoces la etapa?, un formulario con preguntas sobre la etapa Andorra la Vella - Andorra la Vella. Debes indicar la fecha de la etapa, elegir las ciudades de salida y de llegada en dos listas desplegables, marcar el tipo de etapa (llana, media montaña, montaña o contrarreloj) y seleccionar los hitos que incluye. También puedes valorar su dureza con una barra deslizante, escribir su longitud en kilómetros y su desnivel acumulado en metros, describirla brevemente y poner tu nombre como participante. Las preguntas con varias respuestas están agrupadas bajo su enunciado, y al terminar solo tienes que pulsar el botón Enviar.</p>
         </section>
         <section>
             <h3>Ayuda</h3>

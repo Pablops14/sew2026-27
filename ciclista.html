@@ -4,7 +4,7 @@
 <head>
     <!-- Datos que describen el documento -->
     <meta charset="UTF-8" />
-    <title>LaVuelta2026:Ciclista</title>
+    <title>LaVuelta2026: Ciclista</title>
 
     <meta name="author" content="Pablo Perez Saavedra" />
     <meta name="description" content="Documento ciclista del proyecto LaVuelta2026" />
@@ -20,10 +20,10 @@
 <body>
    <!-- contenido de ciclista.html  -->
     <header>
-        <h1>LaVuelta2026</h1>
+        <h1><a href="index.html">LaVuelta2026</a></h1>
         <nav>
             <a href="index.html" title="Página de inicio de LaVuelta2026">Inicio</a>
-            <a href="ciclista.html" title="Información sobre los ciclistas de la carrera">Ciclista</a>
+            <a href="ciclista.html" aria-current="page" title="Información sobre los ciclistas de la carrera">Ciclista</a>
             <a href="equipo.html" title="Información sobre los equipos participantes">Equipo</a>
             <a href="etapa.html" title="Información sobre la etapa Andorra la Vella - Andorra la Vella">Etapa</a>
             <a href="meteorologia.html" title="Información meteorológica de la etapa">Meteorología</a>
@@ -32,15 +32,22 @@
             <a href="ayuda.html" title="Ayuda para usar el sitio web">Ayuda</a>
         </nav>
     </header>
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="index.html">Inicio</a></li>
+            <li>&gt;&gt;</li>
+            <li>Ciclista</li>
+        </ol>
+    </nav>
     <main>
         <h2>Alessandro Covi</h2>
         <section>
             <h3>Datos personales</h3>
             <ul>
-                <li>Nombre completo: Alessandro Covi</li>
-                <li>Fecha de nacimiento: 28/09/1998</li>
-                <li>País de nacimiento: Italia</li>
-                <li>Equipo: Team Jayco AlUla</li>
+                <li>Alessandro Covi</li>
+                <li>28/09/1998</li>
+                <li>Italia</li>
+                <li>Team Jayco AlUla</li>
                 <li>Dorsal: 151</li>
             </ul>
             <picture>
@@ -51,7 +58,7 @@
         </section>
         <section>
             <h3>Multimedia</h3>
-            <p>Team Jayco AlUla/AUS <a href="https://www.lavuelta.es/es/equipo/JAY/team-jayco-alula" title="Página del equipo Team Jayco AlUla en La Vuelta">Team Jayco AlUla</a> en la Vuelta Ciclista a España 2026.</p>
+            <p>Equipo <a href="https://www.lavuelta.es/es/equipo/JAY/team-jayco-alula" title="Página del equipo Team Jayco AlUla en La Vuelta">Team Jayco AlUla</a> en la Vuelta Ciclista a España 2026.</p>
             <video controls poster="multimedia/Equipo.png">
                 <source src="multimedia/EquipoLavuelta.webm" type="video/webm" />
                 <source src="multimedia/EquipoLavuelta.mp4" type="video/mp4" />
@@ -68,34 +75,43 @@
         <section>
             <h3>Temporada 2025</h3>
             <table>
-                <tr>
-                    <th>Nombre del Dato</th>
-                    <th>Resultado</th>
-                </tr>
-                <tr>
-                    <td>Carreras disputadas (días de carrera)</td>
-                    <td>67</td>
-                </tr>
-                <tr>
-                    <td>Victorias de etapa</td>
-                    <td>2 (Etapa 3 de la Vuelta a Asturias; Etapa 1 del Giro d'Abruzzo)</td>
-                </tr>
-                <tr>
-                    <td>Clasificación general</td>
-                    <td>2º puesto en el Tour de Hongrie</td>
-                </tr>
-                <tr>
-                    <td>Podios en campeonatos</td>
-                    <td>2º en la prueba en ruta del Campeonato de Italia</td>
-                </tr>
-                <tr>
-                    <td>Otros resultados destacados</td>
-                    <td>4º en el Gran Premio Castellón - Ruta de la Cerámica; 10º en el París-Tours</td>
-                </tr>
-                <tr>
-                    <td>Puntos PCS de la temporada</td>
-                    <td>399</td>
-                </tr>
+                <caption>Resultados de Alessandro Covi en la temporada 2025</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" id="datos">DATOS</th>
+                        <th scope="col" id="resultados">RESULTADOS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row" id="carreras">Días de carrera</th>
+                        <td headers="carreras resultados">67</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" id="victorias">Victorias de etapa</th>
+                        <td headers="victorias resultados">2</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" id="general">General Tour de Hongrie</th>
+                        <td headers="general resultados">2º</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" id="campeonato">Campeonato de Italia (ruta)</th>
+                        <td headers="campeonato resultados">2º</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" id="castellon">Gran Premio Castellón</th>
+                        <td headers="castellon resultados">4º</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" id="paris">París-Tours</th>
+                        <td headers="paris resultados">10º</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" id="pcs">Puntos PCS</th>
+                        <td headers="pcs resultados">399</td>
+                    </tr>
+                </tbody>
             </table>
         </section>
     </main>

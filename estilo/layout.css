@@ -9,5 +9,175 @@
 /*  Grupo de laboratorio: L8 */
 /* ***************************************/
 
+/* Especificidad: 003 */
+header + nav > ol {
+    margin: 0.5em 1em;
+    padding: 0;
+}
 
+/* Especificidad: 003 */
+main section:has(picture) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
 
+/* Especificidad: 004 */
+main section:has(picture) > h3 {
+    flex-basis: 100%;
+}
+
+/* Especificidad: 004 */
+main section:has(picture) > picture {
+    order: 1;
+}
+
+/* Especificidad: 004 */
+main section:has(picture) > ul {
+    order: 2;
+    list-style: none;
+}
+
+/* Especificidad: 003 */
+main section:has(video) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Especificidad: 004 */
+main section:has(article + article) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 1em;
+}
+
+/* Especificidad: 005 */
+main section:has(article + article) > h3 {
+    grid-column: 1 / -1;
+}
+
+/* Especificidad: 003 */
+main section article {
+    width: fit-content;
+}
+
+/* Especificidad: 001 */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-areas: "cabecera" "migas" "contenido" "pie";
+    grid-template-rows: auto auto 1fr auto;
+}
+
+/* Especificidad: 001 */
+header {
+    grid-area: cabecera;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1em;
+}
+
+/* Especificidad: 002 */
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+}
+
+/* Especificidad: 003 */
+body > header + nav {
+    grid-area: migas;
+}
+
+/* Especificidad: 002 */
+body > main {
+    grid-area: contenido;
+    padding: 0 1em 1em;
+}
+
+/* Especificidad: 001 */
+footer {
+    grid-area: pie;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Especificidad: 002, 002 */
+footer p, footer address {
+    margin: 0.5em 0;
+}
+
+/* Especificidad: 001, 001 */
+video, audio {
+    max-width: 100%;
+}
+
+/* Especificidad: 001 */
+video {
+    height: auto;
+}
+
+/* Especificidad: 001 */
+form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 40em;
+}
+
+/* Especificidad: 002, 003 */
+form > fieldset, form > fieldset > fieldset {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: none;
+}
+
+/* Especificidad: 002 */
+form > button {
+    align-self: center;
+    width: fit-content;
+}
+
+@media (max-width: 1024px) {
+    /* Especificidad: 004 */
+    main section:has(article + article) {
+        grid-template-columns: repeat(2, 1fr); /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+    }
+
+    /* Especificidad: 001 */
+    header {
+        flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original row */
+    }
+
+    /* Especificidad: 002 */
+    header nav {
+        width: 100%; /*ADVERTENCIA: redefinición de la propiedad con valor original auto */
+        justify-content: space-around; /*ADVERTENCIA: redefinición de la propiedad con valor original normal */
+    }
+
+    /* Especificidad: 003 */
+    body > header + nav {
+        display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original block */
+    }
+}
+
+@media (max-width: 768px) {
+    /* Especificidad: 004 */
+    main section:has(article + article) {
+        grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+    }
+
+    /* Especificidad: 002 */
+    header nav {
+        flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original row */
+        align-items: center; /*ADVERTENCIA: redefinición de la propiedad con valor original normal */
+    }
+}

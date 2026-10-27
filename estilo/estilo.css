@@ -35,10 +35,8 @@ Combinaciones descartadas:
 /* Especificidad: 003 */
 main section article {
     border: 1px solid var(--color-negro);
-    width: fit-content;
     text-align: center;
     padding: 0.5em 1em;
-    margin: 1em 0;
 }
 
 /* Especificidad: 001 */
@@ -54,16 +52,33 @@ header, footer {
     color: var(--color-blanco);
 }
 
-/* Especificidad: 002 */
+/* Especificidad: 002, 002 */
+/*ADVERTENCIA: color de fondo heredado de header y footer --color-principal */
 header a, footer a {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
+    color: inherit;
+    text-decoration: none;
 }
 
-/* Especificidad: 012 */
-header a:visited, footer a:visited {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
+/* Especificidad: 013 */
+header nav a[aria-current="page"] {
+    font-weight: bold;
+    border-bottom: 0.15em solid var(--color-blanco);
+}
+
+/* Especificidad: 003 */
+header + nav > ol {
+    list-style: none;
+    font-size: 0.85em;
+}
+
+/* Especificidad: 004 */
+header + nav > ol > li {
+    display: inline;
+}
+
+/* Especificidad: 014 */
+header + nav > ol > li:last-child {
+    font-weight: bold;
 }
 
 /* Especificidad: 001 */
@@ -73,7 +88,35 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Especificidad: 002 */
+/* Estas propiedades son necesarias porque la regla general de encabezados (h1 a h6) aplica otro color y aquí se restablece el de la cabecera */
 header h1 {
     background-color: var(--color-principal);
+    color: var(--color-blanco);
+}
+
+/* Especificidad: 015, 015 */
+main section:has(picture) > ul > li:first-child, main section:has(picture) > ul > li:nth-child(3) {
+    font-size: 1.5em;
+}
+
+/* Especificidad: 015, 015 */
+main section:has(picture) > ul > li:first-child, main section:has(picture) > ul > li:nth-child(4) {
+    font-weight: bold;
+}
+
+/* Especificidad: 002 */
+main table {
+    border-collapse: collapse;
+}
+
+/* Especificidad: 003, 003 */
+main table th, main table td {
+    border: 1px solid var(--color-negro);
+    padding: 0.5em 1em;
+}
+
+/* Especificidad: 004 */
+main table thead th {
+    background-color: var(--color-secundario);
     color: var(--color-blanco);
 }
