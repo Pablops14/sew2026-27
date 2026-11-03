@@ -91,8 +91,22 @@ header nav {
 }
 
 /* Especificidad: 003 */
+header nav a {
+    display: flex;
+    align-items: center;
+    min-height: 3em;
+    padding: 0 0.5em;
+}
+
+/* Especificidad: 003 */
 body > header + nav {
     grid-area: migas;
+}
+
+/* Especificidad: 005 */
+header + nav > ol > li > a {
+    display: inline-block;
+    padding: 1.2em 0.6em;
 }
 
 /* Especificidad: 002 */
@@ -112,6 +126,12 @@ footer {
 /* Especificidad: 002, 002 */
 footer p, footer address {
     margin: 0.5em 0;
+}
+
+/* Especificidad: 002 */
+footer a {
+    display: inline-block;
+    padding: 1em 0.5em;
 }
 
 /* Especificidad: 001, 001 */
@@ -179,5 +199,6 @@ form > button {
     header nav {
         flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original row */
         align-items: center; /*ADVERTENCIA: redefinición de la propiedad con valor original normal */
+        gap: 0; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em */
     }
 }

@@ -17,7 +17,12 @@ Color principal rojo carmín oscuro #B20E29
 Color secundario azul marino #1F3A5F
   o Contraste de 11.48:1 con color blanco
 Color blanco #FFFFFF
+  o Contraste de 21:1 con color negro
 Color negro #000000
+Combinaciones que cumplen AAA (mínimo 7:1):
+  o Principal con blanco 7.03:1
+  o Secundario con blanco 11.48:1
+  o Blanco con negro 21:1
 Combinaciones descartadas:
   o Principal con secundario 1.63:1 (no cumple AAA)
   o Principal con negro 2.99:1 (no cumple AAA)
@@ -46,16 +51,21 @@ body {
     color: var(--color-negro);
 }
 
-/* Especificidad: 001 */
+/* Especificidad: 001, 001 */
 header, footer {
     background-color: var(--color-principal);
     color: var(--color-blanco);
 }
 
+/* Especificidad: 001 */
+/* Los enlaces son la excepción a la herencia: el navegador fija su color en todos sus estados (normal, visitado y activo), por eso se declara aquí */
+a {
+    color: var(--color-secundario); /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
+}
+
 /* Especificidad: 002, 002 */
-/*ADVERTENCIA: color de fondo heredado de header y footer --color-principal */
 header a, footer a {
-    color: inherit;
+    color: var(--color-blanco); /*ADVERTENCIA: color de fondo heredado de header y footer --color-principal */
     text-decoration: none;
 }
 
@@ -81,17 +91,10 @@ header + nav > ol > li:last-child {
     font-weight: bold;
 }
 
-/* Especificidad: 001 */
-h1, h2, h3, h4, h5, h6 {
-    background-color: var(--color-blanco);
-    color: var(--color-secundario);
-}
-
-/* Especificidad: 002 */
-/* Estas propiedades son necesarias porque la regla general de encabezados (h1 a h6) aplica otro color y aquí se restablece el de la cabecera */
-header h1 {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
+/* Especificidad: 002, 002, 002, 002, 002, 002 */
+/* Se limita a main para que el h1 de la cabecera herede el color blanco de header sin volver a declararlo */
+main h1, main h2, main h3, main h4, main h5, main h6 {
+    color: var(--color-secundario); /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
 }
 
 /* Especificidad: 015, 015 */
@@ -115,8 +118,8 @@ main table th, main table td {
     padding: 0.5em 1em;
 }
 
-/* Especificidad: 004 */
-main table thead th {
+/* Especificidad: 003 */
+main table thead {
     background-color: var(--color-secundario);
     color: var(--color-blanco);
 }
