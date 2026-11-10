@@ -9,6 +9,8 @@ class Equipo {
     categoria;
     paginaWeb;
 
+    alineacion
+
     constructor(nombre, codigoUCI, pais) {
         this.nombre = nombre;
         this.codigoUCI = codigoUCI;
@@ -58,6 +60,12 @@ class Equipo {
             });
     }
     
+    alinearCiclistas(corredores){
+        corredores.forEach(element => {
+            alineacion.add(new Ciclista(element.dorsal, element.nacionalidad, element.nacionalidad_codigo, element.nombre, element.apellidos, element.fecha_nacimiento));
+        });
+    }
+
 }
 
 
