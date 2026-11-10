@@ -48,6 +48,57 @@ class Equipo {
         parrafo.appendChild(enlace);
         document.querySelector("main > section").appendChild(parrafo);
     }
+
+    async leerEquipo() {
+        return fetch("js/recursos/lavuelta.json")
+            .then(respuesta => respuesta.json())
+            .then(datos => {
+                const miEquipo = datos.equipos.find(equipo => equipo.codigo_uci === this.codigoUCI);
+                this.alinearCiclistas(miEquipo.corredores);
+            });
+    }
+    
+}
+
+
+
+
+
+
+
+
+
+
+class Ciclista{
+
+    dorsal;
+    nacionalidad;
+    nacionalidad_codigo;
+    nombre;
+    apellidos;
+    fecha_nacimiento;
+
+     constructor(dorsal, nacionalidad, nacionalidad_codigo, nombre, apellidos, fecha_nacimiento) {
+        this.dorsal = dorsal;
+        this.nacionalidad = nacionalidad;
+        this.nacionalidad_codigo = nacionalidad_codigo;
+        this.nombre = nombre;
+        this.apellidos = apellidos;
+        this.fecha_nacimiento = fecha_nacimiento;
+    }
+
+    getNombreCompleto(){
+        return this.nombre + " - " + this.apellidos; 
+    }
+
+    getDorsal(){
+        return this.dorsal;
+    }
+
+    getInformacionAdicional(){
+        return this.fecha_nacimiento + ", " + this.nacionalidad;
+    }
+
 }
 
 const jayco = new Equipo("Team Jayco AlUla", "JAY", "Australia");
