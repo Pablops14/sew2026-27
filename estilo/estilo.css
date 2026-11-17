@@ -75,19 +75,24 @@ header nav a[aria-current="page"] {
     border-bottom: 0.15em solid var(--color-blanco);
 }
 
+/* Especificidad: 011 */
+input[type="search"] {
+    border: none;
+}
+
 /* Especificidad: 003 */
-header + nav > ol {
+search + nav > ol {
     list-style: none;
     font-size: 0.85em;
 }
 
 /* Especificidad: 004 */
-header + nav > ol > li {
+search + nav > ol > li {
     display: inline;
 }
 
 /* Especificidad: 014 */
-header + nav > ol > li:last-child {
+search + nav > ol > li:last-child {
     font-weight: bold;
 }
 

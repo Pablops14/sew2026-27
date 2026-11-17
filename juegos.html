@@ -15,12 +15,16 @@
     <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
     <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
     <link rel="icon" type="image/x-icon" sizes="32x32" href="multimedia/favicon.ico" />
+    <script src="js/formulario.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
 </head>
 
 <body>
    <!-- contenido de juegos.html  -->
     <header>
         <h1><a href="index.html">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
         <nav>
             <a href="index.html" title="Página de inicio de LaVuelta2026">Inicio</a>
             <a href="ciclista.html" title="Información sobre los ciclistas de la carrera">Ciclista</a>
@@ -32,6 +36,10 @@
             <a href="ayuda.html" title="Ayuda para usar el sitio web">Ayuda</a>
         </nav>
     </header>
+    <search aria-label="Buscador">
+        <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" /></label>
+        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+    </search>
     <nav aria-label="migas">
         <ol>
             <li><a href="index.html">Inicio</a></li>
@@ -117,7 +125,7 @@
                 <label for="dureza-etapa">Dureza de la etapa</label>
                 <input type="range" id="dureza-etapa" name="dureza-etapa" min="1" max="10" />
                 <label for="longitud-etapa">Longitud de la etapa (km)</label>
-                <input type="number" id="longitud-etapa" name="longitud-etapa" />
+                <input type="number" id="longitud-etapa" name="longitud-etapa" step="0.1" />
                 <label for="desnivel-etapa">Desnivel acumulado de la etapa (m)</label>
                 <input type="number" id="desnivel-etapa" name="desnivel-etapa" />
                 <label for="descripcion-etapa">Describe brevemente la etapa</label>

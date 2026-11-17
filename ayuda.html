@@ -15,12 +15,15 @@
     <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
     <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
     <link rel="icon" type="image/x-icon" sizes="32x32" href="multimedia/favicon.ico" />
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
 </head>
 
 <body>
    <!-- contenido de ayuda.html  -->
     <header>
         <h1><a href="index.html">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
         <nav>
             <a href="index.html" title="Página de inicio de LaVuelta2026">Inicio</a>
             <a href="ciclista.html" title="Información sobre los ciclistas de la carrera">Ciclista</a>
@@ -32,6 +35,10 @@
             <a href="ayuda.html" aria-current="page" title="Ayuda para usar el sitio web">Ayuda</a>
         </nav>
     </header>
+    <search aria-label="Buscador">
+        <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" /></label>
+        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+    </search>
     <nav aria-label="migas">
         <ol>
             <li><a href="index.html">Inicio</a></li>
@@ -43,7 +50,9 @@
         <h2>Ayuda</h2>
         <section>
             <h3>Inicio</h3>
-            <p>Esta es la página de inicio de LaVuelta2026, a la que puedes volver en cualquier momento pulsando el título de la cabecera o la opción Inicio del menú. En todas las páginas, el título LaVuelta2026 de la cabecera es un enlace que te lleva a la página de inicio, y en el menú de navegación la opción de la página en la que estás aparece en negrita y subrayada. En todas las páginas excepto la de inicio, bajo la cabecera verás las migas de navegación (Inicio &gt;&gt; página actual), que se ocultan en pantallas de tableta y móvil.</p>
+            <p>Esta es la página de inicio de LaVuelta2026, a la que puedes volver en cualquier momento pulsando el título de la cabecera o la opción Inicio del menú. En todas las páginas, el título LaVuelta2026 de la cabecera es un enlace que te lleva a la página de inicio, y en el menú de navegación la opción de la página en la que estás aparece en negrita y subrayada. En todas las páginas excepto la de inicio, bajo el buscador verás las migas de navegación (Inicio &gt;&gt; página actual), que se ocultan en pantallas de tableta y móvil.</p>
+            <p>En pantallas de tableta y móvil el menú de navegación queda oculto y en su lugar aparece, bajo el título, un botón con el símbolo ☰. Al pulsarlo el menú se despliega en columna y el botón cambia a una x, que sirve para volver a cerrarlo. En pantallas grandes el botón no se muestra y el menú aparece siempre en la cabecera.</p>
+            <p>Todas las páginas tienen un buscador justo debajo de la cabecera, en la parte derecha. Escribe un texto y pulsa Intro o el icono de la lupa: todas las apariciones de ese texto en la página, sin distinguir mayúsculas de minúsculas, quedan resaltadas en amarillo. Cada nueva búsqueda borra el resaltado de la anterior, y si buscas con el campo vacío simplemente se quita el resaltado.</p>
         </section>
         <section>
             <h3>Ciclista</h3>
@@ -51,7 +60,7 @@
         </section>
         <section>
             <h3>Equipo</h3>
-            <p>Esta página presenta el Team Jayco AlUla. En la sección Alineación de corredores se muestra una tarjeta por cada corredor, con su nombre y apellidos, un icono, su dorsal, su fecha de nacimiento y su nacionalidad. Las tarjetas se organizan en una cuadrícula de cuatro columnas en pantallas grandes, dos columnas en tabletas y una sola columna en móviles.</p>
+            <p>Esta página presenta el Team Jayco AlUla: su nombre, código UCI y país, su director, su categoría y el enlace a su ficha oficial en La Vuelta. En la sección Alineación de corredores se muestra una tarjeta por cada uno de los ocho corredores del equipo, con su nombre y apellidos, un icono, su dorsal, su fecha de nacimiento y su nacionalidad. La alineación real se carga desde el fichero js/recursos/lavuelta.json y aparece ordenada de menor a mayor dorsal; si el fichero no se puede leer, en su lugar se muestra un mensaje de error. Las tarjetas se organizan en una cuadrícula de cuatro columnas en pantallas grandes, dos columnas en tabletas y una sola columna en móviles.</p>
         </section>
         <section>
             <h3>Etapa</h3>
@@ -67,11 +76,11 @@
         </section>
         <section>
             <h3>Juegos</h3>
-            <p>En esta página encontrarás el juego ¿Conoces la etapa?, un formulario con preguntas sobre la etapa Andorra la Vella - Andorra la Vella. Debes indicar la fecha de la etapa, elegir las ciudades de salida y de llegada en dos listas desplegables, marcar el tipo de etapa (llana, media montaña, montaña o contrarreloj) y seleccionar los hitos que incluye. También puedes valorar su dureza con una barra deslizante, escribir su longitud en kilómetros y su desnivel acumulado en metros, describirla brevemente y poner tu nombre como participante. Las preguntas con varias respuestas están agrupadas bajo su enunciado, y al terminar solo tienes que pulsar el botón Enviar.</p>
+            <p>En esta página encontrarás el juego ¿Conoces la etapa?, un formulario con preguntas sobre la etapa Andorra la Vella - Andorra la Vella. Debes indicar la fecha de la etapa, elegir las ciudades de salida y de llegada en dos listas desplegables, marcar el tipo de etapa (llana, media montaña, montaña o contrarreloj) y seleccionar los hitos que incluye. También puedes valorar su dureza con una barra deslizante, escribir su longitud en kilómetros y su desnivel acumulado en metros, describirla brevemente y poner tu nombre como participante. Las preguntas con varias respuestas están agrupadas bajo su enunciado, y al terminar solo tienes que pulsar el botón Enviar. Al enviar el formulario, debajo de él aparece tu puntuación (un punto por cada respuesta acertada entre la fecha, las ciudades de salida y llegada, el tipo de etapa, los hitos, la longitud y el desnivel, hasta un máximo de 7 puntos) junto con un resumen de tus respuestas: tu nombre, la dureza que has asignado a la etapa y tu descripción. La dureza, la descripción y el nombre no puntúan. Puedes cambiar las respuestas y volver a enviar; el resultado anterior se sustituye por el nuevo.</p>
         </section>
         <section>
             <h3>Ayuda</h3>
-            <p>Este documento recoge las instrucciones básicas para navegar por el sitio web de LaVuelta2026 y sacar el máximo partido a cada una de sus secciones: consulta de ciclistas y equipos participantes, detalles de la etapa, previsión meteorológica, clasificaciones y juegos relacionados con la carrera. Si tienes dudas sobre cómo encontrar alguna información, puedes usar el menú de navegación situado en la parte superior de la página para acceder directamente a cada apartado.</p>
+            <p>Este documento recoge las instrucciones básicas para navegar por el sitio web de LaVuelta2026 y sacar el máximo partido a cada una de sus secciones: consulta de ciclistas y equipos participantes, detalles de la etapa, previsión meteorológica, clasificaciones y juegos relacionados con la carrera. Si tienes dudas sobre cómo encontrar alguna información, puedes usar el menú de navegación situado en la parte superior de la página (o el botón ☰ en tableta y móvil) para acceder directamente a cada apartado, o el buscador para localizar un texto dentro de la página en la que estás.</p>
         </section>
     </main>
     <footer>

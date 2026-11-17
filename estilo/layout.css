@@ -10,7 +10,7 @@
 /* ***************************************/
 
 /* Especificidad: 003 */
-header + nav > ol {
+search + nav > ol {
     margin: 0.5em 1em;
     padding: 0;
 }
@@ -69,14 +69,15 @@ body {
     margin: 0;
     min-height: 100vh;
     display: grid;
-    grid-template-areas: "cabecera" "migas" "contenido" "pie";
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "cabecera" "buscador" "migas" "contenido" "pie";
+    grid-template-rows: auto auto auto 1fr auto;
 }
 
 /* Especificidad: 001 */
 header {
     grid-area: cabecera;
     display: flex;
+    flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
@@ -86,8 +87,15 @@ header {
 /* Especificidad: 002 */
 header nav {
     display: flex;
+    flex-direction: row;
     flex-wrap: wrap;
     gap: 1em;
+}
+
+/* Especificidad: 002 */
+/* Botón del menú para dispositivos móviles: oculto en escritorio */
+header > button {
+    display: none;
 }
 
 /* Especificidad: 003 */
@@ -98,13 +106,25 @@ header nav a {
     padding: 0 0.5em;
 }
 
+/* Especificidad: 001 */
+search {
+    grid-area: buscador;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.25em 0.5em;
+    margin: 0.5em 1em 0;
+    border: 0.1em solid;
+}
+
 /* Especificidad: 003 */
-body > header + nav {
+body > search + nav {
     grid-area: migas;
 }
 
 /* Especificidad: 005 */
-header + nav > ol > li > a {
+search + nav > ol > li > a {
     display: inline-block;
     padding: 1.2em 0.6em;
 }
@@ -178,13 +198,28 @@ form > button {
     }
 
     /* Especificidad: 002 */
+    header > button {
+        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        margin-bottom: 0.5em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0 */
+    }
+
+    /* Especificidad: 002 */
     header nav {
+        display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original flex */
         width: 100%; /*ADVERTENCIA: redefinición de la propiedad con valor original auto */
         justify-content: space-around; /*ADVERTENCIA: redefinición de la propiedad con valor original normal */
     }
 
+    /* Especificidad: 011 */
+    /* Gana a header nav (002), por lo que el menú se muestra al añadir la clase abierto */
+    nav.abierto {
+        display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original row */
+        gap: 0.5em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em */
+    }
+
     /* Especificidad: 003 */
-    body > header + nav {
+    body > search + nav {
         display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original block */
     }
 }
@@ -196,9 +231,24 @@ form > button {
     }
 
     /* Especificidad: 002 */
+    header > button {
+        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        margin-bottom: 0.5em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0 */
+    }
+
+    /* Especificidad: 002 */
     header nav {
+        display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original flex */
         flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original row */
         align-items: center; /*ADVERTENCIA: redefinición de la propiedad con valor original normal */
         gap: 0; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em */
+    }
+
+    /* Especificidad: 011 */
+    /* Gana a header nav (002), por lo que el menú se muestra al añadir la clase abierto */
+    nav.abierto {
+        display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original row */
+        gap: 0.5em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0 */
     }
 }

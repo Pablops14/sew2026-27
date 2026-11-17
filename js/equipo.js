@@ -1,5 +1,36 @@
 "use strict";
 
+class Ciclista {
+
+    dorsal;
+    nacionalidad;
+    nacionalidad_codigo;
+    nombre;
+    apellidos;
+    fecha_nacimiento;
+
+    constructor(dorsal, nacionalidad, nacionalidad_codigo, nombre, apellidos, fecha_nacimiento) {
+        this.dorsal = dorsal;
+        this.nacionalidad = nacionalidad;
+        this.nacionalidad_codigo = nacionalidad_codigo;
+        this.nombre = nombre;
+        this.apellidos = apellidos;
+        this.fecha_nacimiento = fecha_nacimiento;
+    }
+
+    getNombreCompleto() {
+        return this.nombre + " – " + this.apellidos;
+    }
+
+    getDorsal() {
+        return this.dorsal;
+    }
+
+    getInformacionAdicional() {
+        return this.fecha_nacimiento + ", " + this.nacionalidad;
+    }
+}
+
 class Equipo {
 
     nombre;
@@ -8,8 +39,8 @@ class Equipo {
     director;
     categoria;
     paginaWeb;
-
-    alineacion
+    urlDatos;
+    alineacion;
 
     constructor(nombre, codigoUCI, pais) {
         this.nombre = nombre;
@@ -18,6 +49,8 @@ class Equipo {
         this.director = "";
         this.categoria = "";
         this.paginaWeb = "";
+        this.urlDatos = "js/recursos/lavuelta.json";
+        this.alineacion = [];
     }
 
     rellenarAtributos(director, categoria, paginaWeb) {
@@ -51,62 +84,65 @@ class Equipo {
         document.querySelector("main > section").appendChild(parrafo);
     }
 
-    async leerEquipo() {
-        return fetch("js/recursos/lavuelta.json")
-            .then(respuesta => respuesta.json())
-            .then(datos => {
-                const miEquipo = datos.equipos.find(equipo => equipo.codigo_uci === this.codigoUCI);
-                this.alinearCiclistas(miEquipo.corredores);
-            });
+    getSeccionAlineacion() {
+        const secciones = document.querySelectorAll("main > section");
+        return Array.from(secciones).find(seccion =>
+            seccion.querySelector("h3").textContent === "Alineación de corredores");
     }
-    
-    alinearCiclistas(corredores){
-        corredores.forEach(element => {
-            alineacion.add(new Ciclista(element.dorsal, element.nacionalidad, element.nacionalidad_codigo, element.nombre, element.apellidos, element.fecha_nacimiento));
+
+    async leerEquipo() {
+        try {
+            const respuesta = await fetch(this.urlDatos);
+            if (!respuesta.ok) throw new Error("No se ha podido leer " + this.urlDatos);
+            const datos = await respuesta.json();
+            const miEquipo = datos.equipos.find(equipo => equipo.codigo_uci === this.codigoUCI);
+            if (!miEquipo) throw new Error("Equipo " + this.codigoUCI + " no encontrado");
+            this.alinearCiclistas(miEquipo.corredores);
+        } catch (error) {
+            const mensaje = document.createElement("p");
+            mensaje.textContent = "Error al obtener la alineación: " + error.message;
+            this.getSeccionAlineacion().appendChild(mensaje);
+        }
+    }
+
+    alinearCiclistas(corredores) {
+        corredores.forEach(corredor => {
+            this.alineacion.push(new Ciclista(corredor.dorsal, corredor.nacionalidad,
+                corredor.nacionalidad_codigo, corredor.nombre, corredor.apellidos,
+                corredor.fecha_nacimiento));
         });
     }
 
-}
+    mostrarAlineacion() {
+        const seccion = this.getSeccionAlineacion();
 
+        this.alineacion.sort((a, b) => a.getDorsal() - b.getDorsal());
 
+        this.alineacion.forEach(ciclista => {
+            const tarjeta = document.createElement("article");
 
+            const nombre = document.createElement("h4");
+            nombre.textContent = ciclista.getNombreCompleto();
+            tarjeta.appendChild(nombre);
 
+            const icono = document.createElement("img");
+            icono.src = "multimedia/ciclista.png";
+            icono.alt = "Icono de ciclista genérico";
+            icono.width = 128;
+            icono.height = 128;
+            tarjeta.appendChild(icono);
 
+            const dorsal = document.createElement("p");
+            dorsal.textContent = "Dorsal: " + ciclista.getDorsal();
+            tarjeta.appendChild(dorsal);
 
+            const informacion = document.createElement("p");
+            informacion.textContent = ciclista.getInformacionAdicional();
+            tarjeta.appendChild(informacion);
 
-
-
-
-class Ciclista{
-
-    dorsal;
-    nacionalidad;
-    nacionalidad_codigo;
-    nombre;
-    apellidos;
-    fecha_nacimiento;
-
-     constructor(dorsal, nacionalidad, nacionalidad_codigo, nombre, apellidos, fecha_nacimiento) {
-        this.dorsal = dorsal;
-        this.nacionalidad = nacionalidad;
-        this.nacionalidad_codigo = nacionalidad_codigo;
-        this.nombre = nombre;
-        this.apellidos = apellidos;
-        this.fecha_nacimiento = fecha_nacimiento;
+            seccion.appendChild(tarjeta);
+        });
     }
-
-    getNombreCompleto(){
-        return this.nombre + " - " + this.apellidos; 
-    }
-
-    getDorsal(){
-        return this.dorsal;
-    }
-
-    getInformacionAdicional(){
-        return this.fecha_nacimiento + ", " + this.nacionalidad;
-    }
-
 }
 
 const jayco = new Equipo("Team Jayco AlUla", "JAY", "Australia");
@@ -124,3 +160,5 @@ seccion.insertAdjacentHTML("beforeend", jayco.getInformacionSecundaria());
 document.querySelector("main > h2").insertAdjacentElement("afterend", seccion);
 
 jayco.getPaginaWeb();
+
+jayco.leerEquipo().then(() => jayco.mostrarAlineacion());
