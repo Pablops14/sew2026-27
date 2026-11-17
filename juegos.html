@@ -54,10 +54,12 @@
         <form>
             <fieldset>
                 <legend>Andorra la Vella - Andorra la Vella</legend>
+                <label for="numero-etapa">Número de la etapa</label>
+                <input type="number" id="numero-etapa" name="numero-etapa" min="1" max="21" required="required" />
                 <label for="fecha-etapa">Fecha de la etapa</label>
-                <input type="date" id="fecha-etapa" name="fecha-etapa" min="2026-08-22" max="2026-09-13" />
+                <input type="date" id="fecha-etapa" name="fecha-etapa" min="2026-08-22" max="2026-09-13" required="required" />
                 <label for="ciudad-salida">Ciudad de salida</label>
-                <select id="ciudad-salida" name="ciudad-salida">
+                <select id="ciudad-salida" name="ciudad-salida" required="required">
                     <option value="">Seleccione una opción</option>
                     <option value="monaco-1">Mónaco</option>
                     <option value="monaco-2">Mónaco</option>
@@ -82,7 +84,7 @@
                     <option value="granada-salida">Granada</option>
                 </select>
                 <label for="ciudad-llegada">Ciudad de llegada</label>
-                <select id="ciudad-llegada" name="ciudad-llegada">
+                <select id="ciudad-llegada" name="ciudad-llegada" required="required">
                     <option value="">Seleccione una opción</option>
                     <option value="monaco">Mónaco</option>
                     <option value="manosque">Manosque</option>
@@ -108,11 +110,11 @@
                 </select>
                 <fieldset>
                     <legend>¿Qué tipo de etapa es?</legend>
-                    <label><input type="radio" name="tipo-etapa" value="llana" /> Llana</label>
-                    <label><input type="radio" name="tipo-etapa" value="media-montana" /> Media montaña</label>
-                    <label><input type="radio" name="tipo-etapa" value="montana" /> Montaña</label>
-                    <label><input type="radio" name="tipo-etapa" value="crono-individual" /> Contrarreloj individual</label>
-                    <label><input type="radio" name="tipo-etapa" value="crono-equipos" /> Contrarreloj por equipos</label>
+                    <label><input type="radio" name="tipo-etapa" value="llana" required="required" /> Llana</label>
+                    <label><input type="radio" name="tipo-etapa" value="media-montana" required="required" /> Media montaña</label>
+                    <label><input type="radio" name="tipo-etapa" value="montana" required="required" /> Montaña</label>
+                    <label><input type="radio" name="tipo-etapa" value="crono-individual" required="required" /> Contrarreloj individual</label>
+                    <label><input type="radio" name="tipo-etapa" value="crono-equipos" required="required" /> Contrarreloj por equipos</label>
                 </fieldset>
                 <fieldset>
                     <legend>¿Qué hitos tiene la etapa?</legend>
@@ -125,13 +127,13 @@
                 <label for="dureza-etapa">Dureza de la etapa</label>
                 <input type="range" id="dureza-etapa" name="dureza-etapa" min="1" max="10" />
                 <label for="longitud-etapa">Longitud de la etapa (km)</label>
-                <input type="number" id="longitud-etapa" name="longitud-etapa" step="0.1" />
+                <input type="number" id="longitud-etapa" name="longitud-etapa" step="0.1" required="required" />
                 <label for="desnivel-etapa">Desnivel acumulado de la etapa (m)</label>
-                <input type="number" id="desnivel-etapa" name="desnivel-etapa" />
+                <input type="number" id="desnivel-etapa" name="desnivel-etapa" required="required" />
                 <label for="descripcion-etapa">Describe brevemente la etapa</label>
-                <textarea id="descripcion-etapa" name="descripcion-etapa"></textarea>
+                <textarea id="descripcion-etapa" name="descripcion-etapa" required="required"></textarea>
                 <label for="nombre-participante">Nombre del participante</label>
-                <input type="text" id="nombre-participante" name="nombre-participante" />
+                <input type="text" id="nombre-participante" name="nombre-participante" required="required" />
             </fieldset>
             <button type="submit">Enviar</button>
         </form>

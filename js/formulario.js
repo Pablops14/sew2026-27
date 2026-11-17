@@ -13,13 +13,29 @@ class Formulario {
         //bind() permite que this dentro de analizar sea el objeto Formulario
         //Si no se usase bind() this sería el botón pulsado
         boton.addEventListener("click", this.analizar.bind(this));
+
+        //Al marcar o desmarcar cualquier hito se borra el aviso de "Marca al menos un hito"
+        const hitos = document.querySelectorAll("main form input[name=\"hitos\"]");
+        hitos.forEach(hito => hito.addEventListener("change", () => hitos[0].setCustomValidity("")));
     }
 
     analizar(event) {
         event.preventDefault();
 
         const form = event.target.closest("form");
+
+        //Al menos un hito marcado: no se usa required porque obligaría a marcar esa casilla concreta
+        const primerHito = form.querySelector("input[name=\"hitos\"]");
+        if (form.querySelector("input[name=\"hitos\"]:checked")) primerHito.setCustomValidity("");
+        else primerHito.setCustomValidity("Marca al menos un hito");
+
+        //Si falta algún campo obligatorio el navegador muestra el aviso y no se califica
+        if (!form.reportValidity()) return;
+
         this.puntuacion = 0;
+
+        const numero = form.querySelector("input[name=\"numero-etapa\"]").value;
+        if (Number(numero) === 4) this.puntuacion++;
 
         const fecha = form.querySelector("input[name=\"fecha-etapa\"]").value;
         if (fecha === "2026-08-25") this.puntuacion++;
