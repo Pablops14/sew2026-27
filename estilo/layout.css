@@ -251,4 +251,11 @@ form > button {
         flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original row */
         gap: 0.5em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0 */
     }
+
+    /* Especificidad: 003 */
+    /* Foto del carrusel de index.html: ocupa todo el ancho en móvil */
+    article h2 + img {
+        width: 100%; /*ADVERTENCIA: redefinición de la propiedad con valor original auto */
+        height: auto; /*ADVERTENCIA: redefinición de la propiedad con valor original auto */
+    }
 }
