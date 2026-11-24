@@ -54,8 +54,9 @@ main section:has(article + article) {
     gap: 1em;
 }
 
-/* Especificidad: 005 */
-main section:has(article + article) > h3 {
+/* Especificidad: 005, 005 */
+/* El h2 de la sección de noticias de index.html ocupa toda la fila, igual que el h3 de la alineación de equipo.html */
+main section:has(article + article) > h2, main section:has(article + article) > h3 {
     grid-column: 1 / -1;
 }
 
