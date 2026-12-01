@@ -46,7 +46,8 @@ main section:has(video) {
 }
 
 /* Especificidad: 004 */
-main section:has(article + article) {
+/* Solo la alineación de equipo.html: sus tarjetas tienen <h4>, las noticias de index.html no */
+main section:has(article > h4) {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     justify-items: center;
@@ -54,14 +55,14 @@ main section:has(article + article) {
     gap: 1em;
 }
 
-/* Especificidad: 005, 005 */
-/* El h2 de la sección de noticias de index.html ocupa toda la fila, igual que el h3 de la alineación de equipo.html */
-main section:has(article + article) > h2, main section:has(article + article) > h3 {
+/* Especificidad: 005 */
+/* El h3 de la alineación de equipo.html ocupa toda la fila */
+main section:has(article > h4) > h3 {
     grid-column: 1 / -1;
 }
 
-/* Especificidad: 003 */
-main section article {
+/* Especificidad: 004 */
+main section article:has(> h4) {
     width: fit-content;
 }
 
@@ -165,6 +166,20 @@ video {
     height: auto;
 }
 
+/* Especificidad: 003 */
+/* Fotos y perfil de altimetría generados en etapa.html: no se salen de la pantalla en tableta y móvil */
+main > section > img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Especificidad: 002 */
+/* Mapa dinámico de Leaflet en etapa.html: sin altura el mapa no se ve */
+main > div {
+    height: 30em;
+    max-width: 60em;
+}
+
 /* Especificidad: 001 */
 form {
     display: flex;
@@ -189,7 +204,7 @@ form > button {
 
 @media (max-width: 1024px) {
     /* Especificidad: 004 */
-    main section:has(article + article) {
+    main section:has(article > h4) {
         grid-template-columns: repeat(2, 1fr); /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
     }
 
@@ -223,11 +238,17 @@ form > button {
     body > search + nav {
         display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original block */
     }
+
+    /* Especificidad: 002 */
+    /* Mapa dinámico de etapa.html: ocupa todo el ancho en tableta y móvil */
+    main > div {
+        max-width: none; /*ADVERTENCIA: redefinición de la propiedad con valor original 60em */
+    }
 }
 
 @media (max-width: 768px) {
     /* Especificidad: 004 */
-    main section:has(article + article) {
+    main section:has(article > h4) {
         grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
     }
 
@@ -258,5 +279,11 @@ form > button {
     article h2 + img {
         width: 100%; /*ADVERTENCIA: redefinición de la propiedad con valor original auto */
         height: auto; /*ADVERTENCIA: redefinición de la propiedad con valor original auto */
+    }
+
+    /* Especificidad: 002 */
+    /* Mapa dinámico de etapa.html: más bajo en móvil para que quepa en la pantalla */
+    main > div {
+        height: 20em; /*ADVERTENCIA: redefinición de la propiedad con valor original 30em */
     }
 }

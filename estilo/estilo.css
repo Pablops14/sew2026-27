@@ -37,8 +37,9 @@ Combinaciones descartadas:
     --color-blanco: #FFFFFF;
 }
 
-/* Especificidad: 003 */
-main section article {
+/* Especificidad: 004 */
+/* Solo las tarjetas de corredores de equipo.html (tienen <h4>); las noticias de index.html no */
+main section article:has(> h4) {
     border: 1px solid var(--color-negro);
     text-align: center;
     padding: 0.5em 1em;

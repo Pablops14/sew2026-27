@@ -21,21 +21,21 @@
     </referencias>
 
     <galeriaFotos>
-        <foto>salida_andorra.jpeg</foto>
-        <foto>salida_andorra2.jpeg</foto>
-        <foto>salida_andorra3.jpeg</foto>
+        <foto>multimedia/salida_andorra.jpeg</foto>
+        <foto>multimedia/salida_andorra2.jpeg</foto>
+        <foto>multimedia/salida_andorra3.jpeg</foto>
     </galeriaFotos>
 
     <galeriaVideos>
-        <video>resumen_etapa4-1.mp4</video>
-        <video>resumen_etapa4-2.mp4</video>
-        <video>resumen_etapa4-3.mp4</video>
+        <video>multimedia/resumen_etapa4-1.mp4</video>
+        <video>multimedia/resumen_etapa4-2.mp4</video>
+        <video>multimedia/resumen_etapa4-3.mp4</video>
     </galeriaVideos>
 
     <galeriaSonidos>
-        <podcast>podcast_andorra.mp3</podcast>
-        <podcast>podcast_andorra2.mp3</podcast>
-        <podcast>podcast_andorra3.mp3</podcast>
+        <podcast>multimedia/podcast_andorra.mp3</podcast>
+        <podcast>multimedia/podcast_andorra2.mp3</podcast>
+        <podcast>multimedia/podcast_andorra3.mp3</podcast>
     </galeriaSonidos>
 
     <coordenadasSalida>

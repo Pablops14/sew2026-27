@@ -15,6 +15,10 @@
     <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
     <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
     <link rel="icon" type="image/x-icon" sizes="32x32" href="multimedia/favicon.ico" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+    <script src="js/etapa.js" defer></script>
     <script src="js/menu.js" defer></script>
     <script src="js/buscador.js" defer></script>
 </head>
@@ -48,6 +52,8 @@
     </nav>
     <main>
         <h2>Etapa</h2>
+        <label for="archivoXML">Selecciona el archivo xml de la etapa</label>
+        <input type="file" id="archivoXML" accept=".xml" />
     </main>
     <footer>
         <p>Pablo Pérez Saavedra</p>
