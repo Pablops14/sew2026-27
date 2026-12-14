@@ -20,7 +20,7 @@
 </head>
 
 <body>
-   <!-- contenido de clasificaciones.html  -->
+   <!-- contenido de clasificaciones.php  -->
     <header>
         <h1><a href="index.html">LaVuelta2026</a></h1>
         <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
@@ -30,15 +30,19 @@
             <a href="equipo.html" title="Información sobre los equipos participantes">Equipo</a>
             <a href="etapa.html" title="Información sobre la etapa Andorra la Vella - Andorra la Vella">Etapa</a>
             <a href="meteorologia.html" title="Información meteorológica de la etapa">Meteorología</a>
-            <a href="clasificaciones.html" aria-current="page" title="Clasificaciones de la carrera">Clasificaciones</a>
+            <a href="clasificaciones.php" aria-current="page" title="Clasificaciones de la carrera">Clasificaciones</a>
             <a href="juegos.html" title="Juegos relacionados con la carrera">Juegos</a>
             <a href="ayuda.html" title="Ayuda para usar el sitio web">Ayuda</a>
         </nav>
     </header>
-    <search aria-label="Buscador">
-        <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" /></label>
-        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
-    </search>
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" /></label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+        </search>
+        <a href="php/admin.php" title="Acceso a la zona de administración"><img src="multimedia/admin.png" alt="icono admin" width="16" height="16" /> Admin</a>
+    </div>
     <nav aria-label="migas">
         <ol>
             <li><a href="index.html">Inicio</a></li>

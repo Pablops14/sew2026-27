@@ -81,19 +81,20 @@ input[type="search"] {
     border: none;
 }
 
-/* Especificidad: 003 */
-search + nav > ol {
+/* Especificidad: 004 */
+/* El <search> está dentro del <div> de Herramientas: las migas son el <nav> hermano de ese <div> */
+div:has(search) + nav > ol {
     list-style: none;
     font-size: 0.85em;
 }
 
-/* Especificidad: 004 */
-search + nav > ol > li {
+/* Especificidad: 005 */
+div:has(search) + nav > ol > li {
     display: inline;
 }
 
-/* Especificidad: 014 */
-search + nav > ol > li:last-child {
+/* Especificidad: 015 */
+div:has(search) + nav > ol > li:last-child {
     font-weight: bold;
 }
 
