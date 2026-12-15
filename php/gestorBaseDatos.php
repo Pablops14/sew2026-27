@@ -397,43 +397,225 @@ class GestorBaseDatos
         }
     }
 
-    /* TODO: Método que abre una única conexión, detecta cual es la última etapa y devuelve todos los datos de las clasificaciones */
+    /* Método que abre una única conexión, detecta cual es la última etapa y devuelve todos los datos de las clasificaciones */
     /* Requiere control de excepciones y finally */
     public function obtenerDatosClasificaciones(): array
     {
-        return [
-            'etapaActual' => 0,
-            'infoEtapa'   => [],
-            'etapa'       => [],
-            'general'     => [],
-            'equipos'     => []
-        ];
+        $conexion = null;
+        $sentencia = null;
+        $resultado = null;
+        try {
+            $conexion = $this->conectarBaseDatos();
+
+            /* Última etapa con clasificaciones cargadas (NULL si la tabla está vacía) */
+            $sentencia = $conexion->prepare($this->leerScriptSQL("consultarUltimaEtapa.sql"));
+            $sentencia->execute();
+            $resultado = $sentencia->get_result();
+            $fila = $resultado->fetch_assoc();
+            $etapaActual = (int) ($fila['ultima'] ?? 0);
+
+            if ($etapaActual === 0) {
+                return [
+                    'etapaActual' => 0,
+                    'infoEtapa'   => '',
+                    'etapa'       => [],
+                    'general'     => [],
+                    'equipos'     => []
+                ];
+            }
+
+            return [
+                'etapaActual' => $etapaActual,
+                'infoEtapa'   => $this->obtenerInfoEtapa($conexion, $etapaActual),
+                'etapa'       => $this->obtenerClasificacionEtapaIndividual($conexion, $etapaActual),
+                'general'     => $this->obtenerClasificacionGeneral($conexion, $etapaActual),
+                'equipos'     => $this->obtenerClasificacionEquipos($conexion, $etapaActual)
+            ];
+        } catch (Exception $e) {
+            throw new Exception("Error al obtener los datos de las clasificaciones: " . $e->getMessage());
+        } finally {
+            if ($resultado instanceof mysqli_result) {
+                $resultado->free();
+            }
+            if ($sentencia !== null) {
+                $sentencia->close();
+            }
+            if ($conexion !== null) {
+                $conexion->close();
+            }
+        }
     }
 
-    /* TODO: Devuelve el texto ("Salida > Llegada - dd/mm/aaaa") de una etapa concreta */
+    /* Devuelve el texto ("Salida > Llegada – dd/mm/aaaa") de una etapa concreta */
+    /* Requiere control de excepciones y finally */
     private function obtenerInfoEtapa(mysqli $conexion, int $etapa): string
     {
-        return "";
+        $sentencia = null;
+        $resultado = null;
+        try {
+            $sentencia = $conexion->prepare($this->leerScriptSQL("consultarInfoEtapa.sql"));
+            $sentencia->bind_param("i", $etapa);
+            $sentencia->execute();
+            $resultado = $sentencia->get_result();
+
+            $fila = $resultado->fetch_assoc();
+            if ($fila === null) {
+                return "";
+            }
+
+            $fecha = DateTime::createFromFormat("Y-m-d", (string) $fila['fecha']);
+            return $fila['salida'] . " > " . $fila['llegada'] . " – " . $fecha->format("d/m/Y");
+        } catch (Exception $e) {
+            throw new Exception("Error al consultar la información de la etapa $etapa: " . $e->getMessage());
+        } finally {
+            if ($resultado instanceof mysqli_result) {
+                $resultado->free();
+            }
+            if ($sentencia !== null) {
+                $sentencia->close();
+            }
+        }
     }
 
-    /* TODO: Clasificación individual de una etapa concreta */
+    /* Clasificación individual de una etapa concreta */
+    /* Requiere control de excepciones y finally */
     private function obtenerClasificacionEtapaIndividual(mysqli $conexion, int $etapa): array
     {
-        return [];
+        $sentencia = null;
+        $resultado = null;
+        try {
+            $sentencia = $conexion->prepare($this->leerScriptSQL("consultarClasificacionEtapa.sql"));
+            $sentencia->bind_param("i", $etapa);
+            $sentencia->execute();
+            $resultado = $sentencia->get_result();
+
+            $clasificacion = [];
+            while ($fila = $resultado->fetch_assoc()) {
+                $clasificacion[] = [
+                    'posicion'     => (int) $fila['posicion'],
+                    'dorsal'       => (int) $fila['dorsal'],
+                    'ciclista'     => (string) $fila['ciclista'],
+                    'nacionalidad' => (string) $fila['nacionalidad'],
+                    'equipo'       => (string) $fila['equipo'],
+                    'tiempo'       => (string) $fila['tiempo']
+                ];
+            }
+            return $clasificacion;
+        } catch (Exception $e) {
+            throw new Exception("Error al consultar la clasificación de la etapa $etapa: " . $e->getMessage());
+        } finally {
+            if ($resultado instanceof mysqli_result) {
+                $resultado->free();
+            }
+            if ($sentencia !== null) {
+                $sentencia->close();
+            }
+        }
     }
 
-    /* TODO: Clasificación general individual acumulada hasta $hastaEtapa */
+    /* Clasificación general individual acumulada hasta $hastaEtapa */
+    /* El script ya resta bonificaciones, suma penalizaciones, excluye abandonos y ordena por tiempo total */
+    /* Requiere control de excepciones y finally */
     private function obtenerClasificacionGeneral(mysqli $conexion, int $hastaEtapa): array
     {
-        return [];
+        $sentencia = null;
+        $resultado = null;
+        try {
+            $sentencia = $conexion->prepare($this->leerScriptSQL("consultarClasificacionGeneral.sql"));
+            $sentencia->bind_param("ii", $hastaEtapa, $hastaEtapa);
+            $sentencia->execute();
+            $resultado = $sentencia->get_result();
+
+            $clasificacion = [];
+            $posicion = 1;
+            while ($fila = $resultado->fetch_assoc()) {
+                $clasificacion[] = [
+                    'posicion'     => $posicion++,
+                    'dorsal'       => (int) $fila['dorsal'],
+                    'ciclista'     => (string) $fila['ciclista'],
+                    'nacionalidad' => (string) $fila['nacionalidad'],
+                    'equipo'       => (string) $fila['equipo'],
+                    'tiempo'       => (string) $fila['tiempo_total']
+                ];
+            }
+            return $clasificacion;
+        } catch (Exception $e) {
+            throw new Exception("Error al consultar la clasificación general: " . $e->getMessage());
+        } finally {
+            if ($resultado instanceof mysqli_result) {
+                $resultado->free();
+            }
+            if ($sentencia !== null) {
+                $sentencia->close();
+            }
+        }
     }
 
-    /* TODO: Clasificación general por equipos hasta $hastaEtapa (suma de los 3 mejores tiempos por etapa) */
+    /* Clasificación general por equipos hasta $hastaEtapa (suma de los 3 mejores tiempos por etapa) */
+    /* Requiere control de excepciones y finally */
     private function obtenerClasificacionEquipos(mysqli $conexion, int $hastaEtapa): array
     {
-        return [];
+        $sentencia = null;
+        $resultado = null;
+        try {
+            $sentencia = $conexion->prepare($this->leerScriptSQL("consultarClasificacionEquipos.sql"));
+            $sentencia->bind_param("i", $hastaEtapa);
+            $sentencia->execute();
+            $resultado = $sentencia->get_result();
+
+            /* Las filas llegan ordenadas por etapa, equipo y tiempo ascendente:
+               los 3 primeros tiempos de cada etapa y equipo son los 3 mejores */
+            $equipos = [];
+            $corredoresContados = [];
+            while ($fila = $resultado->fetch_assoc()) {
+                $idEquipo = (int) $fila['id_equipo'];
+                $clave = $fila['etapa'] . "-" . $idEquipo;
+
+                $corredoresContados[$clave] = ($corredoresContados[$clave] ?? 0) + 1;
+                if ($corredoresContados[$clave] > 3) {
+                    continue;
+                }
+
+                if (!isset($equipos[$idEquipo])) {
+                    $equipos[$idEquipo] = [
+                        'codigo_uci' => (string) $fila['codigo_uci'],
+                        'equipo'     => (string) $fila['equipo'],
+                        'segundos'   => 0
+                    ];
+                }
+                $equipos[$idEquipo]['segundos'] += (int) $fila['tiempo_segundos'];
+            }
+
+            /* Orden de menor a mayor tiempo total */
+            usort($equipos, fn(array $a, array $b): int => $a['segundos'] <=> $b['segundos']);
+
+            $clasificacion = [];
+            foreach ($equipos as $indice => $equipo) {
+                $clasificacion[] = [
+                    'posicion'   => $indice + 1,
+                    'codigo_uci' => $equipo['codigo_uci'],
+                    'equipo'     => $equipo['equipo'],
+                    'tiempo'     => $this->segundosEnTiempo($equipo['segundos'])
+                ];
+            }
+            return $clasificacion;
+        } catch (Exception $e) {
+            throw new Exception("Error al consultar la clasificación por equipos: " . $e->getMessage());
+        } finally {
+            if ($resultado instanceof mysqli_result) {
+                $resultado->free();
+            }
+            if ($sentencia !== null) {
+                $sentencia->close();
+            }
+        }
     }
 
+    /* Convierte segundos a "hh:mm:ss" (las horas pueden pasar de 24, igual que SEC_TO_TIME de MySQL) */
+    private function segundosEnTiempo(int $segundos): string
+    {
+        return sprintf("%02d:%02d:%02d", intdiv($segundos, 3600), intdiv($segundos % 3600, 60), $segundos % 60);
+    }
 
     /* Convierte cadenas de tiempo ("04h 58' 01''", "B : 10''") a segundos enteros */
     private function tiempoEnSegundos(string $tiempo): int

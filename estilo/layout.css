@@ -141,9 +141,17 @@ div:has(search) + nav > ol > li > a {
 }
 
 /* Especificidad: 002 */
+/* min-width: 0 impide que un contenido ancho (las tablas <pre> de clasificaciones.php) ensanche la columna del grid */
 body > main {
     grid-area: contenido;
     padding: 0 1em 1em;
+    min-width: 0;
+}
+
+/* Especificidad: 002 */
+/* Clasificaciones de clasificaciones.php en columnas alineadas: si no caben, se desplazan dentro de su caja y no la página */
+main pre {
+    overflow-x: auto;
 }
 
 /* Especificidad: 001 */
